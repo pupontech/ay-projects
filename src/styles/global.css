@@ -3,3 +3,12 @@
 .project p{font-size:16px;line-height:1.6}
 .fork{font-size:12px}
 .search input{font-size:16px}
+/* Give navigation, filters, and repository links usable hit areas. */
+nav a,.text-link,.project-meta a,footer>a:last-child{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.filters button,#reset{min-height:44px}
+.project-title a{display:flex;align-items:center;min-height:44px;min-width:0}
+.project-title{flex-wrap:wrap}
+.project-meta{align-items:center}
+.filters button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.project-meta a:hover,footer>a:last-child:hover{text-decoration:underline}
+@media(max-width:760px){nav{gap:10px}.filters button{font-size:13px}.search input{min-height:44px}}
