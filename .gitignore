@@ -3,3 +3,6 @@ dist/
 .astro/
 
 *.png
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.agents/skills/impeccable/scripts/bin/

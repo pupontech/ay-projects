@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T12:13:58.321Z",
+  "title": "Design System: AY Gross / builds",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "toolbox",
+        "value": "8px 18px 30px #24463710",
+        "purpose": "Ambient depth beneath the toolbox only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "action-hover",
+        "value": "background .2s",
+        "purpose": "Primary action feedback."
+      },
+      {
+        "name": "feature-hover",
+        "value": "transform .25s",
+        "purpose": "Featured links lift 5px."
+      },
+      {
+        "name": "toolbox-entry",
+        "value": "1s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Entrance animation; disabled with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "760px"
+      },
+      {
+        "name": "tablet",
+        "value": "1100px"
+      },
+      {
+        "name": "wide",
+        "value": "1600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action with keyboard focus.",
+      "html": "<a class=\"action\" href=\"#projects\">Explore the projects</a>",
+      "css": ".action{display:inline-flex;background:#164a42;color:#f8faf7;padding:17px 21px;border-radius:8px;font:400 14px \"Bricolage Grotesque\",sans-serif;text-decoration:none;transition:background .2s}.action:hover{background:#256557}.action:focus-visible{outline:2px solid #164a42;outline-offset:6px}@media(prefers-reduced-motion:reduce){.action{transition:none}}"
+    },
+    {
+      "name": "Language filters",
+      "kind": "chip",
+      "refersTo": "filter",
+      "description": "Selected and unselected language controls.",
+      "html": "<div class=\"filters\" role=\"group\" aria-label=\"Project languages\"><button aria-pressed=\"true\">All projects</button><button aria-pressed=\"false\">Python</button></div>",
+      "css": ".filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{border:0;background:transparent;padding:9px 13px;border-radius:6px;cursor:pointer;color:#52675d;font:400 13px \"Bricolage Grotesque\",sans-serif}.filters button:hover{background:#e9f0ed}.filters button[aria-pressed=true]{background:#164a42;color:#fff}.filters button:focus-visible{outline:2px solid #164a42;outline-offset:6px}"
+    },
+    {
+      "name": "Project search",
+      "kind": "input",
+      "description": "Mobile search field.",
+      "html": "<label class=\"search\">Search projects<input type=\"search\" placeholder=\"Find something useful...\"></label>",
+      "css": ".search{display:flex;flex-direction:column;gap:8px;color:#173e36;font:400 14px \"Bricolage Grotesque\",sans-serif}.search input{box-sizing:border-box;width:100%;background:#e9f0ed;border:0;border-radius:6px;padding:13px 12px;color:#173e36;font:inherit;caret-color:#164a42}.search input::placeholder{color:#52675d}.search input:focus-visible{outline:2px solid #164a42;outline-offset:6px}"
+    }
+  ],
+  "narrative": {
+    "overview": "**Key Characteristics:**",
+    "rules": [],
+    "dos": [
+      "Do preserve the existing palette roles and self-hosted font.",
+      "Do keep project names and descriptions readable at narrow widths.",
+      "Do retain focus outlines, accessible labels, and reduced-motion support."
+    ],
+    "donts": [
+      "Don't add shadows to project rows or turn them into nested cards.",
+      "Don't convey selected filter state through color alone.\r"
+    ]
+  }
+}
