@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T12:13:58.321Z",
+  "generatedAt": "2026-12-06T12:28:04.284Z",
   "title": "Design System: AY Gross / builds",
   "extensions": {
     "shadows": [
@@ -57,7 +57,7 @@
       "refersTo": "filter",
       "description": "Selected and unselected language controls.",
       "html": "<div class=\"filters\" role=\"group\" aria-label=\"Project languages\"><button aria-pressed=\"true\">All projects</button><button aria-pressed=\"false\">Python</button></div>",
-      "css": ".filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{border:0;background:transparent;padding:9px 13px;border-radius:6px;cursor:pointer;color:#52675d;font:400 13px \"Bricolage Grotesque\",sans-serif}.filters button:hover{background:#e9f0ed}.filters button[aria-pressed=true]{background:#164a42;color:#fff}.filters button:focus-visible{outline:2px solid #164a42;outline-offset:6px}"
+      "css": ".filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{border:0;background:transparent;padding:9px 13px;min-height:44px;border-radius:6px;cursor:pointer;color:#52675d;font:400 13px \"Bricolage Grotesque\",sans-serif}.filters button:hover{background:#e9f0ed}.filters button[aria-pressed=true]{background:#164a42;color:#fff;text-decoration:underline;text-underline-offset:4px}.filters button:focus-visible{outline:2px solid #164a42;outline-offset:6px}"
     },
     {
       "name": "Project search",

@@ -31,9 +31,9 @@ typography:
     letterSpacing: "-0.02em"
   body:
     fontFamily: "Bricolage Grotesque, sans-serif"
-    fontSize: "14px"
+    fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.6
   label:
     fontFamily: "Bricolage Grotesque, sans-serif"
     fontSize: "12px"
@@ -91,7 +91,7 @@ The centered container has a maximum width of 1320px. Side gutters are 56px on d
 
 ## Elevation & Depth
 
-Tonal surfaces and dividers separate content. Only the toolbox has a shadow (`8px 18px 30px #24463710`). Features lift 5px on hover. Reduced-motion preferences remove animation and transitions.
+Tonal surfaces and dividers separate content. Only the toolbox has a shadow (`8px 18px 30px #24463710`). Features lift 5px on hover. The mobile toolbox is 112px tall and has no shadow or rotation. Reduced-motion preferences remove animation and transitions.
 
 ## Shapes
 
@@ -101,11 +101,13 @@ Small rounded controls, larger featured corners, and unboxed project rows with 1
 
 ### Buttons and filters
 
+Navigation, filters, project titles, and repository links have at least 44px hit areas. Selected filters also underline their label.
+
 Primary: green with paper text. Filters: transparent/muted; selected: green/white with `aria-pressed`; hover: mint. Focus: 2px green outline, 6px offset.
 
 ### Featured surfaces
 
-Each surface is one repository link. Padding reduces from 26px to 22px below 1100px; minimum height reduces from 322px to 250px on mobile.
+Each surface is one repository link. Padding reduces from 26px to 22px below 1100px; mobile height follows the content, with 20px padding and 28px headlines.
 
 ### Search and navigation
 
