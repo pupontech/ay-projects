@@ -77,6 +77,8 @@ components:
 
 The existing workbench metaphor guides this system. Light paper, green type, and rounded colored surfaces frame practical tools and readable project descriptions. This record describes the existing implementation.
 
+Implementation tokens live in Tailwind v4's `@theme` in `src/styles/global.css`. Palette roles map to `background`, `foreground`, `muted`, `border`, `primary`, `accent`, and `surface`. Shared Astro components cover featured projects, repository rows, and language filters. Utility classes override the component layer; base styles preserve the pre-migration defaults.
+
 ## Colors
 
 Deep green anchors actions and selected filters. Lime marks the toolbox and selection. Sage and pale lime distinguish features. Paper is the background; ink and muted green carry text. Line divides rows; mint marks the about section and mobile search.

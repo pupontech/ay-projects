@@ -1,0 +1,16 @@
+---
+import type { Project } from '../types/project';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<article class="project" data-language={project.language} data-search={`${project.name} ${project.description}`.toLowerCase()}>
+  <div class="project-title">
+    <a href={project.url}><h3>{project.name}</h3></a>
+    {project.fork && <span class="fork">Fork</span>}
+  </div>
+  <p>{project.description}</p>
+  <div class="project-meta">
+    <span><i aria-hidden="true"/>{project.language}</span>
+    <a href={project.url} aria-label={`View ${project.name} on GitHub`}>Source <span aria-hidden="true">↗</span></a>
+  </div>
+</article>

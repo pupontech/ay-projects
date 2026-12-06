@@ -1,0 +1,20 @@
+---
+import type { Project } from '../types/project';
+interface Props {
+  project: Project;
+  title: string;
+  label: string;
+  tone: 'primary' | 'sage' | 'lime';
+}
+const { project, title, label, tone } = Astro.props;
+const tones = {
+  primary: 'bg-primary text-feature-foreground',
+  sage: 'bg-sage text-foreground',
+  lime: 'bg-pale-lime text-foreground',
+};
+---
+<a class:list={['feature', tones[tone]]} href={project.url}>
+  <div class="feature-top"><span>{project.language}</span><span aria-hidden="true">↗</span></div>
+  <h3>{title}</h3>
+  <div class="feature-foot"><strong>{label}</strong><span>View project</span></div>
+</a>

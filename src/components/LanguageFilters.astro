@@ -1,0 +1,9 @@
+---
+interface Props { categories: string[] }
+const { categories } = Astro.props;
+---
+<div class="filters" role="group" aria-label="Filter projects by language">
+  {categories.map((category, index) => (
+    <button type="button" data-filter={category} aria-pressed={index === 0}>{category}</button>
+  ))}
+</div>
