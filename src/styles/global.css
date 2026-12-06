@@ -12,3 +12,19 @@ nav a,.text-link,.project-meta a,footer>a:last-child{display:inline-flex;align-i
 .filters button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
 .project-meta a:hover,footer>a:last-child:hover{text-decoration:underline}
 @media(max-width:760px){nav{gap:10px}.filters button{font-size:13px}.search input{min-height:44px}}
+/* Compact the mobile introduction and featured links around project discovery. */
+@media(max-width:760px){
+ .nav{padding-block:16px}
+ .hero{padding-block:36px;gap:28px}
+ .hero-object{min-height:112px;padding:16px;transform:none;box-shadow:none}
+ .tool-shape{width:86px;right:16px;top:12px}
+ .object-bottom{max-width:210px}
+ .object-bottom>span:last-child{display:none}
+ .feature{min-height:0;padding:20px}
+ .feature h3{font-size:28px;line-height:1.15;max-width:100%;margin-block:18px 24px}
+ .feature-foot{align-items:flex-start}
+ .feature-foot>span{white-space:nowrap}
+ .feature-foot strong{font-size:14px}
+ .feature-grid{gap:12px}
+ .directory{padding-block:48px}
+}
