@@ -1,0 +1,289 @@
+[
+  {
+    "name": "screenconnect-cleanup",
+    "description": "Windows technician tool for removing unauthorized ScreenConnect after tech-support scams. Shows each instance's relay host, removes the ones you choose (quarantined, never deleted), reviews startup persistence, runs KVRT/ESET/Malwarebytes and writes a report. Window with Offline and Online modes. v1.8.12-gui-beta.1.",
+    "url": "https://github.com/pupontech/screenconnect-cleanup",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "pigeonpod-cookie-automation",
+    "description": "Automated YouTube cookie rotation watchdog (Linux/systemd) and scheduled Firefox cookie refresher (Windows -> NAS) for PigeonPod",
+    "url": "https://github.com/pupontech/pigeonpod-cookie-automation",
+    "language": "Python",
+    "fork": false
+  },
+  {
+    "name": "egged-fast-apk",
+    "description": "Optimized login-free ARM64 route-planner build of com.egged.egg (10.2.30) with ~3s faster cold launch",
+    "url": "https://github.com/pupontech/egged-fast-apk",
+    "language": "Python",
+    "fork": false
+  },
+  {
+    "name": "pocket-casts-android",
+    "description": "Pocket Casts Android fork with high-contrast E-Ink theme and local/LLM ad skipping",
+    "url": "https://github.com/pupontech/pocket-casts-android",
+    "language": "Kotlin",
+    "fork": true
+  },
+  {
+    "name": "Flyoobe",
+    "description": "Flyby11 Classic: Windows 10 to 11 in-place upgrade helper for unsupported PCs, with base-language Fido ISO download",
+    "url": "https://github.com/pupontech/Flyoobe",
+    "language": "C#",
+    "fork": true
+  },
+  {
+    "name": "printer-installer",
+    "description": "Windows technician tool: finds a printer, picks the best manufacturer driver (or driverless IPP), installs print + scan, tests, undoes on failure, and pushes the same install to other PCs.",
+    "url": "https://github.com/pupontech/printer-installer",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "immich-pet-tagger",
+    "description": "Automatic pet tagging for Immich using CLIP embeddings and YOLO",
+    "url": "https://github.com/pupontech/immich-pet-tagger",
+    "language": "Python",
+    "fork": true
+  },
+  {
+    "name": "rss-sorting",
+    "description": "Article-level topic labels for FreshRSS",
+    "url": "https://github.com/pupontech/rss-sorting",
+    "language": "PHP",
+    "fork": false
+  },
+  {
+    "name": "new-recovery-client",
+    "description": "Windows utility that creates a standard recovery-folder structure per client via Explorer right-click. Originated as a Post Haste template (https://www.digitalrebellion.com/posthaste/).",
+    "url": "https://github.com/pupontech/new-recovery-client",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "remote-access-tool-blocker",
+    "description": "Block AnyDesk, TeamViewer, ScreenConnect, RustDesk and ~50 other remote-access tools that tech-support scammers abuse. Windows App Control signer rules built from LOLRMM, plus an optional ESET web-filter list.",
+    "url": "https://github.com/pupontech/remote-access-tool-blocker",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "tidsro",
+    "description": "A calm desktop timer & alarm for Windows",
+    "url": "https://github.com/pupontech/tidsro",
+    "language": "C#",
+    "fork": true
+  },
+  {
+    "name": "gws-archive-user",
+    "description": "Claude skill / checklist: archive a Google Workspace user without their email address bouncing.",
+    "url": "https://github.com/pupontech/gws-archive-user",
+    "language": "Other",
+    "fork": false
+  },
+  {
+    "name": "gws-compromise-hunt-skill",
+    "description": "Read-only Google Workspace compromise investigation skill with offline CSV triage and synthetic examples",
+    "url": "https://github.com/pupontech/gws-compromise-hunt-skill",
+    "language": "Python",
+    "fork": false
+  },
+  {
+    "name": "remote-access-tool-blocker-script",
+    "description": "Headless PowerShell integration for Remote Access Tool Blocker with a desktop protection toggle.",
+    "url": "https://github.com/pupontech/remote-access-tool-blocker-script",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "windows-pitr-config",
+    "description": "Needs testing: Stefan (henmedia) Windows PITR Config with added user-file backup and selective restore. Test with disposable data first.",
+    "url": "https://github.com/pupontech/windows-pitr-config",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "Handy-Dictionary",
+    "description": "Handy + Dictionary — a minimal fork of cjpais/Handy adding a first-class Dictionary (custom words + deterministic replacement rules).",
+    "url": "https://github.com/pupontech/Handy-Dictionary",
+    "language": "Rust",
+    "fork": false
+  },
+  {
+    "name": "cotabby-windows",
+    "description": "A quick, light port of Cotabby built natively for Windows",
+    "url": "https://github.com/pupontech/cotabby-windows",
+    "language": "C#",
+    "fork": true
+  },
+  {
+    "name": "splashtop-unified-launcher",
+    "description": "Unofficial Windows testing prototype: unified two-account Splashtop computer lists, isolated console logins and official-client handoff",
+    "url": "https://github.com/pupontech/splashtop-unified-launcher",
+    "language": "Other",
+    "fork": false
+  },
+  {
+    "name": "ghost-cms-template-injector",
+    "description": "Manifest V3 Chromium extension that injects validated templates (presets) into Ghost CMS Admin posts and pages.",
+    "url": "https://github.com/pupontech/ghost-cms-template-injector",
+    "language": "TypeScript",
+    "fork": false
+  },
+  {
+    "name": "windows-performance-diagnostics-toolkit",
+    "description": "Safety-first, read-only Windows performance diagnostics toolkit",
+    "url": "https://github.com/pupontech/windows-performance-diagnostics-toolkit",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "chrome-backspace-back",
+    "description": "Tiny Backspace navigation utility with synced website exclusions; maintained fork of oslego/chrome-backspace-back",
+    "url": "https://github.com/pupontech/chrome-backspace-back",
+    "language": "JavaScript",
+    "fork": true
+  },
+  {
+    "name": "ay-gross",
+    "description": "AY Gross personal site and portfolio; current Astro site plus historical HTML versions",
+    "url": "https://github.com/pupontech/ay-gross",
+    "language": "MDX",
+    "fork": false
+  },
+  {
+    "name": "Handy",
+    "description": "A free, open source, and extensible speech-to-text application that works completely offline.",
+    "url": "https://github.com/pupontech/Handy",
+    "language": "Rust",
+    "fork": true
+  },
+  {
+    "name": "website-business",
+    "description": "Planning and delivery repository for a lean Astro and Ghost website business",
+    "url": "https://github.com/pupontech/website-business",
+    "language": "JavaScript",
+    "fork": false
+  },
+  {
+    "name": "file-recovery-flow",
+    "description": "Safe Windows data-recovery workflow automation for File Scavenger and R-Studio",
+    "url": "https://github.com/pupontech/file-recovery-flow",
+    "language": "Other",
+    "fork": false
+  },
+  {
+    "name": "eset-home-aem-deploy",
+    "description": "Silent ESET home security deployment scripts for Splashtop AEM",
+    "url": "https://github.com/pupontech/eset-home-aem-deploy",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "ghost-cms-to-markdown",
+    "description": "Export Ghost CMS content to portable Markdown",
+    "url": "https://github.com/pupontech/ghost-cms-to-markdown",
+    "language": "TypeScript",
+    "fork": false
+  },
+  {
+    "name": "echo",
+    "description": "Post RSS feeds to Micro.blog and Mastodon",
+    "url": "https://github.com/pupontech/echo",
+    "language": "JavaScript",
+    "fork": true
+  },
+  {
+    "name": "Stash",
+    "description": "A modern file shelf for Windows — collect, organize and drag files from the system tray",
+    "url": "https://github.com/pupontech/Stash",
+    "language": "TypeScript",
+    "fork": true
+  },
+  {
+    "name": "apartment-hunt-whatsapp-to-notion",
+    "description": "Extract apartment listings from WhatsApp chat exports and push to Notion. Compatible with Hermes Agent and Claude Code.",
+    "url": "https://github.com/pupontech/apartment-hunt-whatsapp-to-notion",
+    "language": "Python",
+    "fork": false
+  },
+  {
+    "name": "raindrop-obsidian-weekly-sniff",
+    "description": "PowerShell automation that imports Raindrop Unsorted bookmarks into an Obsidian Weekly Sniff draft.",
+    "url": "https://github.com/pupontech/raindrop-obsidian-weekly-sniff",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "Syncmark",
+    "description": "Open-source, self-hosted bookmark sync across Chromium browsers (Brave, Chrome, Helium, Edge). Real-time, no vendor lock-in.",
+    "url": "https://github.com/pupontech/Syncmark",
+    "language": "JavaScript",
+    "fork": true
+  },
+  {
+    "name": "personal-rss-template",
+    "description": "Create a personal RSS feed with GitHub Issues, Actions, Pages, and a browser bookmarklet",
+    "url": "https://github.com/pupontech/personal-rss-template",
+    "language": "JavaScript",
+    "fork": false
+  },
+  {
+    "name": "personal-rss",
+    "description": "Personal RSS feed powered by GitHub Issues, Actions, and Pages",
+    "url": "https://github.com/pupontech/personal-rss",
+    "language": "JavaScript",
+    "fork": false
+  },
+  {
+    "name": "ente-auth-extension",
+    "description": "Unofficial browser extension for Ente Auth - secure 2FA autofill for Chrome and Firefox",
+    "url": "https://github.com/pupontech/ente-auth-extension",
+    "language": "TypeScript",
+    "fork": true
+  },
+  {
+    "name": "chatlume",
+    "description": "What's app exports viewer.",
+    "url": "https://github.com/pupontech/chatlume",
+    "language": "JavaScript",
+    "fork": true
+  },
+  {
+    "name": "horizon",
+    "description": "A free and open source photography websites template by Cosmic Themes. Built with Astro and Tailwind CSS.",
+    "url": "https://github.com/pupontech/horizon",
+    "language": "Astro",
+    "fork": true
+  },
+  {
+    "name": "stream",
+    "description": "A velocity-based RSS reader. Articles arrive, linger, and fade. You are not behind.",
+    "url": "https://github.com/pupontech/stream",
+    "language": "TypeScript",
+    "fork": true
+  },
+  {
+    "name": "x3photogallery",
+    "description": "x3 photo gallery for easypanel",
+    "url": "https://github.com/pupontech/x3photogallery",
+    "language": "PHP",
+    "fork": false
+  },
+  {
+    "name": "Deals",
+    "description": "Pupontech Deals",
+    "url": "https://github.com/pupontech/Deals",
+    "language": "Other",
+    "fork": false
+  },
+  {
+    "name": "briar",
+    "description": "Briar, minimalist free WordPress theme",
+    "url": "https://github.com/pupontech/briar",
+    "language": "JavaScript",
+    "fork": true
+  }
+]

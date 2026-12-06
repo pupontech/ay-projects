@@ -1,0 +1,46 @@
+---
+import '@fontsource/bricolage-grotesque/400.css';
+import '@fontsource/bricolage-grotesque/500.css';
+import '@fontsource/bricolage-grotesque/600.css';
+import '@fontsource/bricolage-grotesque/700.css';
+import '../styles/global.css';
+import projects from '../data/projects.json';
+const featured = ['screenconnect-cleanup','printer-installer','remote-access-tool-blocker'].map(name => projects.find(p => p.name === name)!);
+const titles = ['Clean up. Take back control.','Printers, without the guesswork.','Close the door on remote scams.'];
+const labels = ['ScreenConnect Cleanup','Printer Installer','Remote Access Tool Blocker'];
+const categories = ['All projects', 'PowerShell', 'Python', 'JavaScript', 'Other'];
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="AY Gross's collection of practical IT tools, automations, and experiments. Explore projects and their source on GitHub."/><meta name="theme-color" content="#e9f0ed"/><title>AY Gross — Tools for the real world</title><link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.svg`} type="image/svg+xml"/></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="wordmark" href={import.meta.env.BASE_URL} aria-label="AY Gross home">ay<span>.</span>gross<span class="wordmark-note"> / builds</span></a><nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/pupontech">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main">
+<section class="hero wrap"><div class="hero-copy"><h1>Less friction.<br/>More <span>figured out.</span></h1><div class="hero-bottom"><p>I’m AY Gross. I build IT tools, automations, and small fixes for things that should work better.</p><a class="button" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a></div></div><div class="hero-object" aria-hidden="true"><div class="object-top"><span>THE TOOLBOX</span><span>AY / G</span></div><div class="tool-shape"><svg viewBox="0 0 200 200" fill="none"><path d="M75 40h50v32l28 18v63H47V90l28-18V40Z" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/><path d="M80 112h40m-20-20v40" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></div><div class="object-bottom"><span>Practical by design.</span><span>↗</span></div></div></section>
+<section class="featured wrap" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">Built to be useful.</h2><p>A few tools from the workbench.</p></div><div class="feature-grid">{featured.map((p,i) => <a class={`feature feature-${i}`} href={p.url}><div class="feature-top"><span>{p.language}</span><span aria-hidden="true">↗</span></div><h3>{titles[i]}</h3><div class="feature-foot"><strong>{labels[i]}</strong><span>View project</span></div></a>)}</div></section>
+<section id="projects" class="directory wrap" aria-labelledby="projects-title"><div class="section-heading"><h2 id="projects-title">The project shelf<span>.</span></h2><a class="text-link" href="https://github.com/pupontech?tab=repositories">All repositories on GitHub ↗</a></div><div class="directory-controls"><div class="filters" role="group" aria-label="Filter projects by language">{categories.map((c,i) => <button type="button" data-filter={c} aria-pressed={i===0}>{c}</button>)}</div><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span class="sr-only">Search projects</span><input type="search" placeholder="Find something useful…" id="search"/></label></div><p class="result-count" role="status" aria-live="polite"><span id="count">{projects.length}</span> projects on the shelf</p><div class="project-list">{projects.map(p => <article class="project" data-language={p.language} data-search={`${p.name} ${p.description}`.toLowerCase()}><div class="project-title"><a href={p.url}><h3>{p.name}</h3></a>{p.fork && <span class="fork">Fork</span>}</div><p>{p.description}</p><div class="project-meta"><span><i aria-hidden="true"/>{p.language}</span><a href={p.url} aria-label={`View ${p.name} on GitHub`}>Source <span aria-hidden="true">↗</span></a></div></article>)}</div><div id="empty" hidden><h3>No matches on this shelf.</h3><p>Try another search or language.</p><button type="button" id="reset">Clear filters</button></div></section>
+<section id="about" class="about"><div class="wrap about-inner"><h2>A workbench,<br/>not a showroom.</h2><div><p>Windows utilities. Self-hosted experiments. The automation that saves a few clicks, over and over.</p><p>This is where I collect what I’m building. Some projects are mine from scratch; others are forks adapted for a particular need. The code and project notes live on GitHub.</p><a class="text-link" href="https://github.com/pupontech">Follow along on GitHub ↗</a></div></div></section>
+</main><footer class="wrap"><a class="wordmark" href={import.meta.env.BASE_URL}>ay<span>.</span>gross</a><p>Made for getting things done.</p><a href="#main">Back to top ↑</a></footer>
+<script>
+const search = document.querySelector<HTMLInputElement>('#search')!;
+const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+const cards = Array.from(document.querySelectorAll<HTMLElement>('.project'));
+let filter = 'All projects';
+function update() {
+ let count = 0;
+ for (const card of cards) {
+  const language = card.dataset.language!;
+  const matches = filter === 'All projects' || (filter === 'Other' ? !['PowerShell','Python','JavaScript'].includes(language) : language === filter);
+  card.hidden = !(matches && card.dataset.search!.includes(search.value.trim().toLowerCase()));
+  if (!card.hidden) count++;
+ }
+ document.querySelector('#count')!.textContent = String(count);
+ (document.querySelector('#empty') as HTMLElement).hidden = count > 0;
+ for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+}
+buttons.forEach(button => button.addEventListener('click', () => { filter = button.dataset.filter!; update(); }));
+search.addEventListener('input',update);
+document.querySelector('#reset')!.addEventListener('click', () => { filter='All projects'; search.value=''; update(); search.focus(); });
+</script>
+</body></html>
