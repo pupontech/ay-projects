@@ -28,3 +28,6 @@ nav a,.text-link,.project-meta a,footer>a:last-child{display:inline-flex;align-i
  .feature-grid{gap:12px}
  .directory{padding-block:48px}
 }
+
+/* Repository descriptions can contain URLs and package identifiers. */
+.project p{overflow-wrap:anywhere}
