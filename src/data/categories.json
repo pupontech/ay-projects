@@ -1,0 +1,85 @@
+[
+  {
+    "id": "security",
+    "label": "Security & repair",
+    "blurb": "Cleanup, blocking, diagnostics, and recovery tools for compromised or misbehaving systems.",
+    "projects": [
+      "screenconnect-cleanup",
+      "remote-access-tool-blocker",
+      "remote-access-tool-blocker-script",
+      "windows-performance-diagnostics-toolkit",
+      "gws-compromise-hunt-skill",
+      "windows-pitr-config",
+      "file-recovery-flow"
+    ]
+  },
+  {
+    "id": "admin",
+    "label": "IT admin & setup",
+    "blurb": "Installers, deployment scripts, and handover workflows for Windows, Google Workspace, and client machines.",
+    "projects": [
+      "printer-installer",
+      "new-recovery-client",
+      "eset-home-aem-deploy",
+      "splashtop-unified-launcher",
+      "Flyoobe",
+      "gws-archive-user"
+    ]
+  },
+  {
+    "id": "automation",
+    "label": "Automation & self-hosting",
+    "blurb": "Scripts and small services that keep feeds, photos, bookmarks, and personal data moving.",
+    "projects": [
+      "pigeonpod-cookie-automation",
+      "immich-pet-tagger",
+      "rss-sorting",
+      "raindrop-obsidian-weekly-sniff",
+      "apartment-hunt-whatsapp-to-notion",
+      "personal-rss",
+      "personal-rss-template",
+      "echo",
+      "x3photogallery"
+    ]
+  },
+  {
+    "id": "extensions",
+    "label": "Browser extensions",
+    "blurb": "Small additions for Chrome, Chromium, and Firefox.",
+    "projects": [
+      "ghost-cms-template-injector",
+      "chrome-backspace-back",
+      "Syncmark",
+      "ente-auth-extension"
+    ]
+  },
+  {
+    "id": "web",
+    "label": "Web & publishing",
+    "blurb": "Sites, themes, and content tools built around Astro, Ghost, and WordPress.",
+    "projects": [
+      "ay-gross",
+      "website-business",
+      "horizon",
+      "briar",
+      "ghost-cms-to-markdown"
+    ]
+  },
+  {
+    "id": "apps",
+    "label": "Apps & experiments",
+    "blurb": "Desktop apps, mobile builds, media viewers, and other standalone utilities.",
+    "projects": [
+      "egged-fast-apk",
+      "pocket-casts-android",
+      "tidsro",
+      "Handy-Dictionary",
+      "cotabby-windows",
+      "Handy",
+      "Stash",
+      "chatlume",
+      "stream",
+      "Deals"
+    ]
+  }
+]

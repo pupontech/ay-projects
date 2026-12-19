@@ -1,16 +1,41 @@
 ---
 import type { Project } from '../types/project';
-interface Props { project: Project }
-const { project } = Astro.props;
+import Icon from './Icon.astro';
+interface Props {
+  project: Project;
+  categoryId: string;
+  categoryLabel: string;
+}
+const { project, categoryId, categoryLabel } = Astro.props;
+const searchText = [project.name, project.description, project.language, categoryLabel, project.fork ? 'fork' : '']
+  .join(' ')
+  .toLowerCase();
 ---
-<article class="project" data-language={project.language} data-search={`${project.name} ${project.description}`.toLowerCase()}>
-  <div class="project-title">
-    <a href={project.url}><h3>{project.name}</h3></a>
-    {project.fork && <span class="fork">Fork</span>}
+<article
+  class="project flex min-w-0 flex-col border-b border-border pb-5 last:border-b-0 last:pb-0 tablet:[&:nth-last-child(2):nth-child(odd)]:border-b-0 tablet:[&:nth-last-child(2):nth-child(odd)]:pb-0"
+  data-category={categoryId}
+  data-language={project.language}
+  data-search={searchText}
+>
+  <div class="flex flex-wrap items-center gap-x-2.5">
+    <h4 class="m-0 text-project font-medium leading-[1.25] tracking-[-0.02em] [overflow-wrap:anywhere]">
+      <a class="inline-flex min-h-11 min-w-0 items-center text-inherit no-underline hover:underline" href={project.url}>{project.name}</a>
+    </h4>
+    {project.fork && <span class="inline-flex min-h-6 items-center rounded-badge bg-badge px-[7px] text-caption font-medium leading-none text-muted">Fork</span>}
   </div>
-  <p>{project.description}</p>
-  <div class="project-meta">
-    <span><i aria-hidden="true"/>{project.language}</span>
-    <a href={project.url} aria-label={`View ${project.name} on GitHub`}>Source <span aria-hidden="true">↗</span></a>
+  <p class="m-0 mt-1.5 mb-3.5 max-w-[65ch] text-body leading-[1.6] text-muted [overflow-wrap:anywhere] tablet:mt-2 tablet:mb-4">
+    {project.description}
+  </p>
+  <div class="mt-auto flex items-center justify-between gap-4 text-caption leading-none text-muted">
+    <span class="inline-flex items-center gap-[7px] font-medium">
+      <i aria-hidden="true" class="inline-block h-[7px] w-[7px] rounded-full bg-language"></i>{project.language}
+    </span>
+    <a
+      class="group/source inline-flex min-h-11 items-center gap-1 -my-3 text-control font-medium text-foreground no-underline hover:underline"
+      href={project.url}
+      aria-label={`View ${project.name} on GitHub`}
+    >
+      Source <Icon name="arrow-up-right" size={14} class="transition-transform duration-200 group-hover/source:translate-x-0.5 group-hover/source:-translate-y-0.5" />
+    </a>
   </div>
 </article>

@@ -1,0 +1,25 @@
+---
+import type { ProjectGroup } from '../types/project';
+interface Props {
+  groups: ProjectGroup[];
+  total: number;
+}
+const { groups, total } = Astro.props;
+const button = 'group inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-[7px] rounded-control border border-transparent bg-transparent px-[11px] text-control font-medium text-muted transition-colors duration-200 hover:bg-surface hover:text-foreground aria-pressed:bg-primary aria-pressed:text-white aria-pressed:hover:bg-primary-hover tablet:px-3';
+const label = 'group-aria-pressed:underline group-aria-pressed:underline-offset-4';
+const count = 'inline-flex h-5 min-w-5 items-center justify-center rounded-pill bg-primary/10 px-[5px] text-toolbox-kicker font-semibold leading-none text-muted tabular-nums transition-colors duration-200 group-hover:bg-primary/15 group-aria-pressed:bg-white/20 group-aria-pressed:text-white';
+---
+<div
+  class="flex gap-1.5 overflow-x-auto -mx-5 px-5 py-1 [scrollbar-width:none] [overscroll-behavior-x:contain] [&::-webkit-scrollbar]:hidden tablet:mx-0 tablet:flex-wrap tablet:gap-1.5 tablet:overflow-x-visible tablet:px-0 tablet:py-0"
+  role="group"
+  aria-label="Filter projects by category"
+>
+  <button type="button" class={button} data-filter="all" data-label="All projects" aria-pressed="true" aria-controls="project-directory">
+    <span class={label}>All</span><span class={count}>{total}</span>
+  </button>
+  {groups.map((group) => (
+    <button type="button" class={button} data-filter={group.id} data-label={group.label} aria-pressed="false" aria-controls="project-directory">
+      <span class={label}>{group.label}</span><span class={count}>{group.items.length}</span>
+    </button>
+  ))}
+</div>

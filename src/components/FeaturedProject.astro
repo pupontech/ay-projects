@@ -1,20 +1,48 @@
 ---
 import type { Project } from '../types/project';
+import Icon from './Icon.astro';
 interface Props {
   project: Project;
   title: string;
   label: string;
+  category: string;
   tone: 'primary' | 'sage' | 'lime';
 }
-const { project, title, label, tone } = Astro.props;
+const { project, title, label, category, tone } = Astro.props;
 const tones = {
-  primary: 'bg-primary text-feature-foreground',
-  sage: 'bg-sage text-foreground',
-  lime: 'bg-pale-lime text-foreground',
+  primary: {
+    card: 'bg-primary text-feature-foreground focus-visible:outline-accent',
+    meta: 'text-accent',
+  },
+  sage: {
+    card: 'bg-sage text-foreground focus-visible:outline-primary',
+    meta: 'text-muted',
+  },
+  lime: {
+    card: 'bg-pale-lime text-foreground focus-visible:outline-primary',
+    meta: 'text-muted',
+  },
 };
+const theme = tones[tone];
 ---
-<a class:list={['feature', tones[tone]]} href={project.url}>
-  <div class="feature-top"><span>{project.language}</span><span aria-hidden="true">↗</span></div>
-  <h3>{title}</h3>
-  <div class="feature-foot"><strong>{label}</strong><span>View project</span></div>
+<a
+  class:list={[
+    'group flex min-h-0 flex-col rounded-feature p-5 no-underline transition-transform duration-[250ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 tablet:min-h-[332px] tablet:p-[22px] desktop:min-h-[322px] desktop:p-[26px]',
+    theme.card,
+  ]}
+  href={project.url}
+>
+  <div class:list={['flex items-center justify-between gap-4 text-caption font-medium tracking-[0.01em]', theme.meta]}>
+    <span>{category}</span>
+    <span class="inline-flex" aria-hidden="true">
+      <Icon name="arrow-up-right" size={20} class="transition-transform duration-[250ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </span>
+  </div>
+  <h3 class="m-0 mt-[18px] mb-6 max-w-full text-feature-mobile font-medium leading-[1.12] tracking-[-0.03em] text-balance tablet:mt-[34px] tablet:mb-11 tablet:max-w-[14ch] tablet:text-feature-title tablet:leading-[1.08]">
+    {title}
+  </h3>
+  <div class="mt-auto flex flex-col gap-0.5 tablet:gap-1.5">
+    <strong class="text-small font-semibold tracking-[-0.01em] tablet:text-nav">{label}</strong>
+    <span class="text-caption opacity-80">{project.language} · View project</span>
+  </div>
 </a>

@@ -5,45 +5,266 @@ import '@fontsource/bricolage-grotesque/600.css';
 import '@fontsource/bricolage-grotesque/700.css';
 import '../styles/global.css';
 import projects from '../data/projects.json';
+import categoriesData from '../data/categories.json';
+import { buildProjectGroups } from '../lib/projects';
+import type { Category, Project } from '../types/project';
 import FeaturedProject from '../components/FeaturedProject.astro';
 import ProjectRow from '../components/ProjectRow.astro';
-import LanguageFilters from '../components/LanguageFilters.astro';
-const featured = ['screenconnect-cleanup','printer-installer','remote-access-tool-blocker'].map(name => projects.find(p => p.name === name)!);
-const titles = ['Remove unwanted ScreenConnect installs.','Install and test printer drivers.','Block remote-access tools used by scammers.'];
-const labels = ['ScreenConnect Cleanup','Printer Installer','Remote Access Tool Blocker'];
-const categories = ['All projects', 'PowerShell', 'Python', 'JavaScript', 'Other'];
+import CategoryFilters from '../components/CategoryFilters.astro';
+import Icon from '../components/Icon.astro';
+
+const allProjects = projects as Project[];
+const groups = buildProjectGroups(allProjects, categoriesData as Category[]);
+const groupByProject = new Map(groups.flatMap((group) => group.items.map((project) => [project.name, group] as const)));
+const featuredDefs = [
+  { name: 'screenconnect-cleanup', title: 'Remove unwanted ScreenConnect installs.', label: 'ScreenConnect Cleanup' },
+  { name: 'printer-installer', title: 'Install and test printer drivers.', label: 'Printer Installer' },
+  { name: 'remote-access-tool-blocker', title: 'Block remote-access tools used by scammers.', label: 'Remote Access Tool Blocker' },
+];
+const featured = featuredDefs.map((item) => {
+  const project = allProjects.find((candidate) => candidate.name === item.name);
+  const group = groupByProject.get(item.name);
+  if (!project || !group) throw new Error(`Featured project "${item.name}" is missing from the directory.`);
+  return { ...item, project, category: group.label };
+});
+const tones = ['primary', 'sage', 'lime'] as const;
+const totalProjects = allProjects.length;
+
+const wrap = 'mx-auto w-[calc(100%-40px)] max-w-[1320px] tablet:w-[calc(100%-64px)] desktop:w-[calc(100%-112px)]';
+const sectionHeading = 'mb-5 block tablet:mb-6 tablet:flex tablet:items-baseline tablet:justify-between tablet:gap-6';
+const sectionTitle = 'm-0 text-section-mobile font-medium leading-[1.1] tracking-[-0.03em] tablet:text-section';
+const sectionNote = 'm-0 mt-2 text-nav text-muted tablet:mt-0';
+const categoryBadge = 'ml-1 inline-flex h-[22px] min-w-6 items-center justify-center rounded-pill bg-accent px-[7px] align-middle text-toolbox-kicker font-semibold leading-none tracking-normal text-primary tabular-nums';
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="AY Gross's collection of practical IT tools, automations, and experiments. Explore projects and their source on GitHub."/><meta name="theme-color" content="#e9f0ed"/><title>AY Gross | IT projects</title><link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.svg`} type="image/svg+xml"/></head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AY Gross's practical IT tools, automations, and experiments, grouped by what they do: security and repair, IT admin, automation and self-hosting, browser extensions, web publishing, and apps." />
+  <meta name="theme-color" content="#f8faf7" />
+  <title>AY Gross | IT projects</title>
+  <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.svg`} type="image/svg+xml" />
+</head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap nav"><a class="wordmark" href={import.meta.env.BASE_URL} aria-label="AY Gross home">ay<span>.</span>gross<span class="wordmark-note"> / builds</span></a><nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/pupontech">GitHub <span aria-hidden="true">↗</span></a></nav></header>
-<main id="main">
-<section class="hero wrap"><div class="hero-copy"><h1>IT tools<br/>and <span>automation.</span></h1><div class="hero-bottom"><p>I'm AY Gross. Here are my Windows utilities, scripts, and self-hosted projects, with source code and setup notes on GitHub.</p><a class="button" href="#projects">Browse projects <span aria-hidden="true">↓</span></a></div></div><div class="hero-object" aria-hidden="true"><div class="object-top"><span>THE TOOLBOX</span><span>AY / G</span></div><div class="tool-shape"><svg viewBox="0 0 200 200" fill="none"><path d="M75 40h50v32l28 18v63H47V90l28-18V40Z" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/><path d="M80 112h40m-20-20v40" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg></div><div class="object-bottom"><span>github.com/pupontech</span><span>↗</span></div></div></section>
-<section class="featured wrap" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">Featured tools</h2><p>Windows cleanup, setup, and protection.</p></div><div class="feature-grid">{featured.map((project, i) => <FeaturedProject project={project} title={titles[i]} label={labels[i]} tone={(['primary', 'sage', 'lime'] as const)[i]} />)}</div></section>
-<section id="projects" class="directory wrap" aria-labelledby="projects-title"><div class="section-heading"><h2 id="projects-title">All projects<span>.</span></h2><a class="text-link" href="https://github.com/pupontech?tab=repositories">All repositories on GitHub ↗</a></div><div class="directory-controls"><LanguageFilters categories={categories} /><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span class="sr-only">Search projects</span><input type="search" placeholder="Search projects" id="search"/></label></div><p class="result-count" role="status" aria-live="polite"><span id="count">{projects.length}</span> projects</p><div class="project-list">{projects.map(project => <ProjectRow project={project} />)}</div><div id="empty" hidden><h3>No matching projects.</h3><p>Try another search or language.</p><button type="button" id="reset">Clear filters</button></div></section>
-<section id="about" class="about"><div class="wrap about-inner"><h2>About these<br/>projects</h2><div><p>Most of these projects focus on Windows administration, diagnostics, and automation. There are also browser extensions and tools for self-hosted services.</p><p>Some are built from scratch; others adapt existing software. Forks are labeled in the list. Check each repository for installation instructions, known limitations, and release notes.</p><a class="text-link" href="https://github.com/pupontech">View my GitHub profile ↗</a></div></div></section>
-</main><footer class="wrap"><a class="wordmark" href={import.meta.env.BASE_URL}>ay<span>.</span>gross</a><p>IT projects by AY Gross.</p><a href="#main">Back to top ↑</a></footer>
-<script>
-const search = document.querySelector<HTMLInputElement>('#search')!;
-const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-const cards = Array.from(document.querySelectorAll<HTMLElement>('.project'));
-let filter = 'All projects';
-function update() {
- let count = 0;
- for (const card of cards) {
-  const language = card.dataset.language!;
-  const matches = filter === 'All projects' || (filter === 'Other' ? !['PowerShell','Python','JavaScript'].includes(language) : language === filter);
-  card.hidden = !(matches && card.dataset.search!.includes(search.value.trim().toLowerCase()));
-  if (!card.hidden) count++;
- }
- document.querySelector('#count')!.textContent = String(count);
- (document.querySelector('#empty') as HTMLElement).hidden = count > 0;
- for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-}
-buttons.forEach(button => button.addEventListener('click', () => { filter = button.dataset.filter!; update(); }));
-search.addEventListener('input',update);
-document.querySelector('#reset')!.addEventListener('click', () => { filter='All projects'; search.value=''; update(); search.focus(); });
-</script>
-</body></html>
+  <a class="fixed left-5 top-2.5 z-10 -translate-y-24 rounded-button bg-primary px-4 py-3 text-small font-medium text-feature-foreground no-underline transition-transform duration-200 focus:translate-y-0" href="#main">Skip to content</a>
+
+  <header class:list={[wrap, 'flex items-center justify-between gap-3 border-b border-border py-4 tablet:gap-6 tablet:py-7']}>
+    <a class="whitespace-nowrap text-wordmark-mobile font-bold leading-none tracking-[-0.04em] no-underline tablet:text-wordmark" href={import.meta.env.BASE_URL} aria-label="AY Gross home">
+      ay<span class="text-wordmark-accent">.</span>gross<span class="ml-2.5 hidden text-nav font-normal tracking-normal text-muted tablet:inline"> / builds</span>
+    </a>
+    <nav class="flex gap-2 tablet:gap-7" aria-label="Main navigation">
+      <a class="inline-flex min-h-11 items-center text-control font-medium no-underline hover:underline tablet:text-nav max-[360px]:gap-0.5 max-[360px]:text-caption" href="#projects">Projects</a>
+      <a class="inline-flex min-h-11 items-center text-control font-medium no-underline hover:underline tablet:text-nav max-[360px]:gap-0.5 max-[360px]:text-caption" href="#about">About</a>
+      <a class="group inline-flex min-h-11 items-center gap-0.5 text-control font-medium no-underline hover:underline tablet:gap-1 tablet:text-nav max-[360px]:gap-0.5 max-[360px]:text-caption" href="https://github.com/pupontech">
+        GitHub <Icon name="arrow-up-right" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class:list={[wrap, 'grid grid-cols-1 gap-7 pb-14 pt-[38px] tablet:grid-cols-[minmax(0,1fr)_292px] tablet:items-center tablet:gap-10 tablet:pb-[76px] tablet:pt-16 desktop:grid-cols-[minmax(0,1fr)_328px] desktop:gap-16 desktop:pb-[88px] desktop:pt-[76px]']}>
+      <div class="min-w-0">
+        <h1 class="m-0 mb-[22px] text-balance text-display-mobile font-medium leading-[0.98] tracking-[-0.035em] tablet:mb-8 tablet:text-display wide:text-display-wide">
+          IT tools<br />and <span class="text-heading-accent">automation.</span>
+        </h1>
+        <div class="block desktop:flex desktop:max-w-[680px] desktop:items-start desktop:gap-9">
+          <p class="m-0 max-w-[440px] text-intro leading-[1.65] text-muted tablet:max-w-[360px]">I'm AY Gross. Here are my Windows utilities, scripts, and self-hosted projects, with source code and setup notes on GitHub.</p>
+          <a class="group mt-[22px] inline-flex min-h-[52px] items-center justify-center gap-5 rounded-button bg-primary px-[21px] text-small font-medium whitespace-nowrap text-background no-underline transition-colors duration-200 hover:bg-primary-hover desktop:mt-1" href="#projects">
+            Browse projects <Icon name="arrow-down" size={16} class="transition-transform duration-200 group-hover:translate-y-0.5" />
+          </a>
+        </div>
+      </div>
+
+      <nav class="rounded-object bg-accent px-[17px] pb-2.5 pt-[15px] text-primary tablet:rotate-[2.5deg] tablet:animate-unpack tablet:px-5 tablet:pb-3.5 tablet:pt-5 tablet:shadow-toolbox desktop:px-[22px] desktop:pb-4 desktop:pt-[22px]" aria-label="Project categories">
+        <div class="flex items-center justify-between gap-3 text-toolbox-kicker font-semibold tracking-[0.08em]">
+          <span class="inline-flex items-center gap-[7px]"><Icon name="toolbox" size={18} /> THE TOOLBOX</span>
+          <span class="font-medium opacity-70">AY / G</span>
+        </div>
+        <ul class="m-0 mt-4 mb-3 hidden list-none border-t border-primary/20 p-0 tablet:block">
+          {groups.map((group) => (
+            <li class="border-b border-primary/15">
+              <a class="-mx-1 flex min-h-11 items-center justify-between gap-3 rounded-[4px] px-1 text-control font-medium tracking-[-0.01em] no-underline transition-colors duration-200 hover:bg-primary/10 desktop:min-h-10 desktop:text-small" href="#projects" data-category-link={group.id}>
+                <span>{group.label}</span>
+                <span class="inline-flex h-[22px] min-w-6 items-center justify-center rounded-pill bg-primary/10 px-[6px] text-toolbox-kicker font-semibold tabular-nums">{group.items.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="m-0 mt-3 mb-2.5 flex flex-wrap items-baseline gap-1.5 text-nav font-medium tablet:hidden">
+          <strong class="text-summary-number font-medium tracking-[-0.03em]">{totalProjects}</strong>
+          <span>projects in</span>
+          <strong class="text-summary-number font-medium tracking-[-0.03em]">{groups.length}</strong>
+          <span>categories</span>
+        </p>
+        <a class="group flex min-h-10 items-center justify-between gap-3 border-t border-primary/20 pt-2 text-control no-underline tablet:min-h-9 tablet:border-t-0 tablet:pt-0" href="https://github.com/pupontech">
+          <span class="group-hover:underline">github.com/pupontech</span>
+          <Icon name="arrow-up-right" size={16} class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+      </nav>
+    </section>
+
+    <section class={wrap} aria-labelledby="featured-title">
+      <div class={sectionHeading}>
+        <h2 id="featured-title" class={sectionTitle}>Featured tools</h2>
+        <p class={sectionNote}>Windows cleanup, setup, and protection.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-3 tablet:grid-cols-[1.2fr_1fr_1fr] tablet:gap-4">
+        {featured.map((item, index) => (
+          <FeaturedProject
+            project={item.project}
+            title={item.title}
+            label={item.label}
+            category={item.category}
+            tone={tones[index]}
+          />
+        ))}
+      </div>
+    </section>
+
+    <section id="projects" class:list={[wrap, 'pb-[60px] pt-14 tablet:pb-[96px] tablet:pt-[92px]']} aria-labelledby="projects-title">
+      <div class={sectionHeading}>
+        <h2 id="projects-title" class={sectionTitle}>All projects<span class="text-section-accent">.</span></h2>
+        <a class="group mt-2 inline-flex min-h-11 items-center gap-[5px] text-small font-medium no-underline hover:underline tablet:mt-0" href="https://github.com/pupontech?tab=repositories">
+          All repositories on GitHub <Icon name="arrow-up-right" size={15} class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+      </div>
+
+      <div class="border-t border-border pt-2.5 tablet:pt-3.5">
+        <CategoryFilters groups={groups} total={totalProjects} />
+      </div>
+
+      <div class="flex flex-col-reverse gap-2.5 pb-3.5 pt-2 tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-4 tablet:pb-4">
+        <p class="m-0 text-control text-muted tabular-nums" role="status" aria-live="polite" aria-atomic="true">
+          <strong id="count" class="font-semibold text-foreground">{totalProjects}</strong>{' '}<span id="count-text">projects across {groups.length} categories</span>
+        </p>
+        <label class="flex min-h-11 w-full items-center gap-2 rounded-control border border-transparent bg-surface px-3 text-muted transition-colors duration-200 focus-within:border-primary focus-within:bg-background focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary tablet:ml-auto tablet:w-auto tablet:min-w-[220px] tablet:basis-[280px] tablet:flex-none">
+          <Icon name="search" size={18} />
+          <span class="sr-only">Search projects</span>
+          <input type="search" placeholder="Search projects" id="search" autocomplete="off" class="min-h-11 w-full min-w-0 border-0 bg-transparent py-3 text-body text-foreground caret-primary placeholder:text-muted focus-visible:outline-none tablet:text-small" />
+        </label>
+      </div>
+
+      <div id="project-directory">
+        {groups.map((group) => (
+          <section
+            class="grid grid-cols-1 gap-[18px] border-t border-border pb-[26px] pt-7 tablet:gap-[22px] tablet:pb-[30px] tablet:pt-[34px] desktop:grid-cols-[226px_minmax(0,1fr)] desktop:gap-[42px] desktop:pb-[34px] desktop:pt-[38px]"
+            data-category-section={group.id}
+            aria-labelledby={`category-${group.id}`}
+          >
+            <div class="self-start desktop:sticky desktop:top-7">
+              <h3 id={`category-${group.id}`} class="m-0 text-balance text-category-mobile font-medium leading-[1.22] tracking-[-0.025em] tablet:text-category">
+                {group.label} <span class={`category-count ${categoryBadge}`}>{group.items.length}</span>
+              </h3>
+              <p class="m-0 mt-2 max-w-[48ch] text-small leading-[1.55] text-muted tablet:mt-3 tablet:max-w-[62ch] desktop:max-w-[30ch]">{group.blurb}</p>
+            </div>
+            <div class="grid grid-cols-1 gap-[22px] tablet:grid-cols-2 tablet:gap-x-10 tablet:gap-y-[26px]">
+              {group.items.map((project) => <ProjectRow project={project} categoryId={group.id} categoryLabel={group.label} />)}
+            </div>
+          </section>
+        ))}
+        <div id="empty" class="border-t border-border px-3.5 py-[54px] text-center tablet:px-6 tablet:py-16" hidden>
+          <h3 class="m-0 mb-2 text-empty-mobile font-medium tracking-[-0.025em] tablet:text-empty">No matching projects.</h3>
+          <p class="m-0 mb-[22px] text-body text-muted">Try another search or clear the current filters.</p>
+          <button type="button" id="reset" class="min-h-11 cursor-pointer rounded-button border-0 bg-primary px-[18px] text-small font-medium text-white transition-colors duration-200 hover:bg-primary-hover">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="bg-primary py-[52px] text-feature-foreground tablet:py-[76px]">
+      <div class:list={[wrap, 'grid grid-cols-1 items-start gap-[26px] tablet:grid-cols-[1fr_1.15fr] tablet:gap-[72px]']}>
+        <h2 class="m-0 text-balance text-about-mobile font-medium leading-[1.05] tracking-[-0.03em] tablet:text-about">
+          About these<br /><span class="text-accent">projects.</span>
+        </h2>
+        <div>
+          <p class="m-0 mb-[18px] max-w-[60ch] text-body leading-[1.7] text-about-muted">Projects are grouped by what they do rather than by programming language: security and repair, IT admin, automation and self-hosting, browser extensions, web publishing, and apps. Most focus on Windows administration, diagnostics, and automation, with browser tools and self-hosted services alongside them.</p>
+          <p class="m-0 mb-[18px] max-w-[60ch] text-body leading-[1.7] text-about-muted">Some are built from scratch; others adapt existing software. Forks are labeled in the list. Check each repository for installation instructions, known limitations, and release notes.</p>
+          <a class="group mt-1 inline-flex min-h-11 items-center gap-[5px] text-small font-medium text-accent no-underline hover:underline focus-visible:outline-accent" href="https://github.com/pupontech">
+            View my GitHub profile <Icon name="arrow-up-right" size={15} class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class:list={[wrap, 'flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-[22px] pb-[26px] tablet:flex-nowrap tablet:py-[30px] tablet:pb-[34px]']}>
+    <a class="whitespace-nowrap text-wordmark-footer font-bold leading-none tracking-[-0.04em] no-underline" href={import.meta.env.BASE_URL}>ay<span class="text-wordmark-accent">.</span>gross</a>
+    <p class="order-3 m-0 w-full text-caption text-muted tablet:order-none tablet:w-auto">IT projects by AY Gross.</p>
+    <a class="group inline-flex min-h-11 items-center gap-1.5 text-caption text-muted no-underline hover:text-foreground hover:underline" href="#main">
+      Back to top <Icon name="arrow-up" size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5" />
+    </a>
+  </footer>
+
+  <script>
+    const search = document.querySelector<HTMLInputElement>('#search')!;
+    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const categoryLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-category-link]'));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-category-section]'));
+    const empty = document.querySelector<HTMLElement>('#empty')!;
+    const count = document.querySelector<HTMLElement>('#count')!;
+    const countText = document.querySelector<HTMLElement>('#count-text')!;
+    const reset = document.querySelector<HTMLButtonElement>('#reset')!;
+    const labels = new Map(filterButtons.map((button) => [button.dataset.filter!, button.dataset.label!]));
+    let activeFilter = 'all';
+
+    function update() {
+      const query = search.value.trim().toLowerCase();
+      const terms = query.split(/\s+/).filter(Boolean);
+      let totalVisible = 0;
+
+      for (const section of sections) {
+        const categoryId = section.dataset.categorySection!;
+        const categoryMatches = activeFilter === 'all' || activeFilter === categoryId;
+        let sectionVisible = 0;
+
+        for (const card of Array.from(section.querySelectorAll<HTMLElement>('.project'))) {
+          const matchesQuery = terms.every((term) => card.dataset.search!.includes(term));
+          const visible = categoryMatches && matchesQuery;
+          card.hidden = !visible;
+          if (visible) sectionVisible++;
+        }
+
+        section.hidden = sectionVisible === 0;
+        const badge = section.querySelector<HTMLElement>('.category-count');
+        if (badge) badge.textContent = String(sectionVisible);
+        totalVisible += sectionVisible;
+      }
+
+      count.textContent = String(totalVisible);
+      if (activeFilter === 'all') {
+        countText.textContent = query
+          ? (totalVisible === 1 ? 'matching project' : 'matching projects')
+          : `projects across ${sections.length} categories`;
+      } else {
+        const label = labels.get(activeFilter) ?? 'this category';
+        if (query) {
+          countText.textContent = totalVisible === 1 ? `matching project in ${label}` : `matching projects in ${label}`;
+        } else {
+          countText.textContent = totalVisible === 1 ? `project in ${label}` : `projects in ${label}`;
+        }
+      }
+
+      empty.hidden = totalVisible > 0;
+      for (const button of filterButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === activeFilter));
+      }
+    }
+
+    function setFilter(filter: string) {
+      activeFilter = filter;
+      update();
+    }
+
+    filterButtons.forEach((button) => button.addEventListener('click', () => setFilter(button.dataset.filter!)));
+    categoryLinks.forEach((link) => link.addEventListener('click', () => setFilter(link.dataset.categoryLink!)));
+    search.addEventListener('input', update);
+    reset.addEventListener('click', () => {
+      activeFilter = 'all';
+      search.value = '';
+      update();
+      search.focus();
+    });
+    update();
+  </script>
+</body>
+</html>

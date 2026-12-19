@@ -5,3 +5,17 @@ export interface Project {
   language: string;
   fork: boolean;
 }
+
+export interface Category {
+  id: string;
+  label: string;
+  blurb: string;
+  projects: string[];
+}
+
+export interface ProjectGroup {
+  id: string;
+  label: string;
+  blurb: string;
+  items: Project[];
+}

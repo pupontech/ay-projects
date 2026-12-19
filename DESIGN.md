@@ -1,6 +1,6 @@
 ---
 name: AY Gross / builds
-description: Practical IT tools and automations.
+description: Practical IT tools and automations, organized as a workbench index.
 colors:
   paper: "#f8faf7"
   ink: "#173e36"
@@ -12,18 +12,24 @@ colors:
   mint: "#e9f0ed"
   sage: "#e2e9e4"
   pale-lime: "#e3e9c6"
+  about-muted: "#c6d9ce"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, sans-serif"
-    fontSize: "clamp(48px, 6.7vw, 90px)"
+    fontSize: "clamp(48px, 6.5vw, 90px)"
     fontWeight: 500
-    lineHeight: 1.02
-    letterSpacing: "-0.04em"
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
   headline:
     fontFamily: "Bricolage Grotesque, sans-serif"
     fontSize: "36px"
     fontWeight: 500
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.03em"
+  category:
+    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontSize: "25px"
+    fontWeight: 500
+    letterSpacing: "-0.025em"
   title:
     fontFamily: "Bricolage Grotesque, sans-serif"
     fontSize: "21px"
@@ -37,30 +43,33 @@ typography:
   label:
     fontFamily: "Bricolage Grotesque, sans-serif"
     fontSize: "12px"
-    fontWeight: 400
+    fontWeight: 500
 rounded:
   badge: "4px"
   control: "6px"
   button: "8px"
   feature: "14px"
   object: "16px"
+  pill: "999px"
 spacing:
   compact: "8px"
   group: "18px"
-  section-heading: "28px"
-  directory-columns: "48px"
+  section-heading: "24px"
+  directory-columns: "42px"
 components:
   button-primary:
     backgroundColor: "{colors.green}"
     textColor: "{colors.paper}"
     rounded: "{rounded.button}"
-    padding: "17px 21px"
+    minHeight: "52px"
+    padding: "0 21px"
   button-primary-hover:
     backgroundColor: "{colors.green-hover}"
   filter:
     textColor: "{colors.muted}"
     rounded: "{rounded.control}"
-    padding: "9px 13px"
+    padding: "0 12px"
+    minHeight: "44px"
   filter-selected:
     backgroundColor: "{colors.green}"
     textColor: "#ffffff"
@@ -69,56 +78,67 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.feature}"
     padding: "26px"
+  toolbox:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.green}"
+    rounded: "{rounded.object}"
+    padding: "22px"
 ---
 
 # Design System: AY Gross / builds
 
 ## Overview
 
-The existing workbench metaphor guides this system. Light paper, green type, and rounded colored surfaces frame practical tools and readable project descriptions. This record describes the existing implementation.
+The workbench metaphor now doubles as navigation. Light paper, deep green type, and a lime toolbox card frame a practical project index. The site is organized around six purpose-based categories instead of programming language. The hero carries a toolbox index of those categories, featured tools stay as three colored surfaces, the directory is a ledger of category sections, and the About band closes the page in deep green.
 
-Implementation tokens live in Tailwind v4's `@theme` in `src/styles/global.css`. Palette roles map to `background`, `foreground`, `muted`, `border`, `primary`, `accent`, and `surface`. Shared Astro components cover featured projects, repository rows, and language filters. Utility classes override the component layer; base styles preserve the pre-migration defaults.
+Styling is utility-first. Implementation tokens live in Tailwind v4's `@theme` in `src/styles/global.css`. Palette roles map to `background`, `foreground`, `muted`, `border`, `primary`, `accent`, `surface`, `sage`, `pale-lime`, and `about-muted`; type, radius, shadow, and animation tokens share the same block. Shared Astro components cover featured projects, repository rows, category filters, and inline icons, and compose Tailwind utilities from those tokens. `global.css` retains only the base layer (document defaults, focus outlines, selection, reduced motion) and the toolbox keyframes.
 
 ## Colors
 
-Deep green anchors actions and selected filters. Lime marks the toolbox and selection. Sage and pale lime distinguish features. Paper is the background; ink and muted green carry text. Line divides rows; mint marks the about section and mobile search.
+Deep green anchors actions, selected filters, and the About band. Lime marks the toolbox index card, category counts, and the About heading accent. Sage and pale lime distinguish the secondary featured surfaces. Paper is the page background; ink and muted green carry text. Line divides sections and rows; mint marks search, hover, and tag surfaces.
 
 ## Typography
 
-Self-hosted Bricolage Grotesque, weights 400?700. Hero: up to 96px above 1600px, `clamp(46px, 10vw, 72px)` below 760px. Mobile section titles: 30px. Descriptions: maximum 65ch.
+Self-hosted Bricolage Grotesque, weights 400-700. Hero: `clamp(48px, 6.5vw, 90px)` above 760px and `clamp(37px, 11.8vw, 68px)` below 761px, with 96px above 1600px. Section titles are 36px on desktop and 30px on mobile. Category headings are 25px; project titles are 21px. Descriptions are 16px with a 65ch maximum measure. Counts use tabular numerals.
 
 ## Layout
 
-The centered container has a maximum width of 1320px. Side gutters are 56px on desktop, 32px below 1100px, and 20px below 760px. Featured columns use a 1.2:1:1 ratio with 18px gaps. The directory uses two equal columns with a 48px gap. Both grids become single-column below 760px; filters wrap and search expands to the available width.
+The centered container has a maximum width of 1320px. Side gutters are 56px on desktop, 32px below 1101px, and 20px below 761px. The hero uses a `1fr / 328px` grid with the toolbox card alongside the heading; it collapses to one column on mobile. Featured columns use a 1.2:1:1 ratio with 16px gaps and become one column on mobile. The directory uses a `226px / 1fr` category ledger with two project columns and 42px gaps; below 1101px the category heading sits above the rows, and below 761px both the category sections and rows become single-column.
 
 ## Elevation & Depth
 
-Tonal surfaces and dividers separate content. Only the toolbox has a shadow (`8px 18px 30px #24463710`). Features lift 5px on hover. The mobile toolbox is 112px tall and has no shadow or rotation. Reduced-motion preferences remove animation and transitions.
+Tonal surfaces and 1px dividers separate content. Only the toolbox card has a shadow (`8px 18px 30px #24463710`). Featured surfaces lift 4px on hover. The mobile toolbox removes rotation, shadow, and entry animation. Reduced-motion preferences remove animation and transitions.
 
 ## Shapes
 
-Small rounded controls, larger featured corners, and unboxed project rows with 1px dividers. Radius values are in the frontmatter.
+Small rounded controls and badges, larger featured corners, a 16px-radius toolbox index, and unboxed project rows with 1px dividers. Radius values are in the frontmatter.
 
 ## Components
 
 ### Buttons and filters
 
-Navigation, filters, project titles, and repository links have at least 44px hit areas. Selected filters also underline their label.
+Navigation, filters, featured cards, project titles, and repository links have at least 44px hit areas. Selected filters use dark green with white text and underline their label; each count sits in a small rounded glyph. Filter counts and category counts are tabular.
 
-Primary: green with paper text. Filters: transparent/muted; selected: green/white with `aria-pressed`; hover: mint. Focus: 2px green outline, 6px offset.
+Primary: deep green with paper text, 52px minimum height. Filter bar: top rule, wrapping chips on desktop, and a single-row horizontal scroller on mobile. Search: mint field with a visible focus ring around the field. Project links use consistent stroked SVG arrows.
 
 ### Featured surfaces
 
-Each surface is one repository link. Padding reduces from 26px to 22px below 1100px; mobile height follows the content, with 20px padding and 28px headlines.
+Each surface is one repository link showing its category, a bold outcome-oriented headline, the project name, language, and "View project". Primary is deep green with lime metadata; sage and pale-lime cards use ink with muted metadata. Mobile surfaces stack and keep a 28px headline.
 
-### Search and navigation
+### Toolbox index
 
-Search combines with filters, announces results, and offers an empty-state reset. Project names wrap. Navigation stays horizontal; mobile hides its wordmark note. Keep the skip link.
+The lime card is a real navigation aid: it lists all six categories with counts and links into the filtered directory. On mobile it collapses into a summary of totals plus the GitHub profile link.
+
+### Directory and search
+
+Categories are curated by purpose in `src/data/categories.json`, validated at build time, and rendered as sections with a heading, count, and short scope note. Search matches all terms across name, description, language, category, and the fork flag. Filtering updates the live result count and hides empty sections; the empty state offers one reset action.
 
 ## Do's and Don'ts
 
 - Do preserve the existing palette roles and self-hosted font.
 - Do keep project names and descriptions readable at narrow widths.
-- Do retain focus outlines, accessible labels, and reduced-motion support.
+- Do keep every public project assigned to exactly one category.
+- Do retain focus outlines, accessible labels, live result counts, and reduced-motion support.
 - Don't add shadows to project rows or turn them into nested cards.
 - Don't convey selected filter state through color alone.
+- Don't reorder categories by language or add a language filter back as the primary navigation.

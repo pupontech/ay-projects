@@ -1,0 +1,27 @@
+---
+interface Props {
+  name: 'arrow-up-right' | 'arrow-down' | 'arrow-up' | 'search' | 'toolbox';
+  size?: number;
+  class?: string;
+}
+const { name, size = 16, class: className } = Astro.props;
+---
+<svg
+  class:list={['block shrink-0', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {name === 'arrow-up-right' && <><path d="M7 17 17 7" /><path d="M8 7h9v9" /></>}
+  {name === 'arrow-down' && <><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></>}
+  {name === 'arrow-up' && <><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></>}
+  {name === 'search' && <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 4.5 4.5" /></>}
+  {name === 'toolbox' && <><path d="M9 4.5h6V8l3.5 2.2V19h-13V10.2L9 8V4.5Z" /><path d="M9.5 13h5" /><path d="M12 10.5v5" /></>}
+</svg>
