@@ -2,17 +2,18 @@
 name: AY Gross / builds
 description: Practical IT tools and automations, organized as a workbench index.
 colors:
-  paper: "#f8faf7"
-  ink: "#173e36"
-  muted: "#52675d"
-  line: "#ced9d0"
-  green: "#164a42"
-  green-hover: "#256557"
-  lime: "#d7eb82"
-  mint: "#e9f0ed"
-  sage: "#e2e9e4"
-  pale-lime: "#e3e9c6"
-  about-muted: "#c6d9ce"
+  paper: "#fdfef9"
+  ink: "#08251f"
+  muted: "#3b564c"
+  line: "#b3c7bb"
+  green: "#0a3a31"
+  green-hover: "#14584a"
+  lime: "#d9f45c"
+  mint: "#e4f0e8"
+  sage: "#cfe3d5"
+  pale-lime: "#e5f3ac"
+  about-muted: "#d2e8da"
+  signal: "#b8421b"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, sans-serif"
@@ -95,7 +96,7 @@ Styling is utility-first. Implementation tokens live in Tailwind v4's `@theme` i
 
 ## Colors
 
-Deep green anchors actions, selected filters, and the About band. Lime marks the toolbox index card, category counts, and the About heading accent. Sage and pale lime distinguish the secondary featured surfaces. Paper is the page background; ink and muted green carry text. Line divides sections and rows; mint marks search, hover, and tag surfaces.
+A high-visibility workbench palette: near-black green ink and deep emerald anchor text, actions, selected filters, and the About band. Signal lime marks the toolbox index card, category badges, and accents on dark green; burnt-orange signal marks the wordmark dot, hero emphasis, and section periods. Sage and bright pale lime distinguish the secondary featured surfaces. Warm paper is the canvas, darker muted green carries body copy, and stronger line and mint surfaces divide and group controls.
 
 ## Typography
 
@@ -107,7 +108,7 @@ The centered container has a maximum width of 1320px. Side gutters are 56px on d
 
 ## Elevation & Depth
 
-Tonal surfaces and 1px dividers separate content. Only the toolbox card has a shadow (`8px 18px 30px #24463710`). Featured surfaces lift 4px on hover. The mobile toolbox removes rotation, shadow, and entry animation. Reduced-motion preferences remove animation and transitions.
+Tonal surfaces and 1px dividers separate content. Only the toolbox card has a shadow (`8px 18px 30px #08251f14`). Featured surfaces lift 4px on hover. The mobile toolbox removes rotation, shadow, and entry animation. Reduced-motion preferences remove animation and transitions.
 
 ## Shapes
 

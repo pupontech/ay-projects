@@ -10,23 +10,23 @@
   --breakpoint-desktop: 1101px;
   --breakpoint-wide: 1600px;
 
-  --color-background: #f8faf7;
-  --color-foreground: #173e36;
-  --color-muted: #52675d;
-  --color-border: #ced9d0;
-  --color-primary: #164a42;
-  --color-primary-hover: #256557;
-  --color-accent: #d7eb82;
-  --color-surface: #e9f0ed;
-  --color-sage: #e2e9e4;
-  --color-pale-lime: #e3e9c6;
-  --color-feature-foreground: #f0f6e9;
-  --color-about-muted: #c6d9ce;
-  --color-wordmark-accent: #6b7942;
-  --color-heading-accent: #668044;
-  --color-section-accent: #778e4c;
-  --color-badge: #e9ede5;
-  --color-language: #6d8750;
+  --color-background: #fdfef9;
+  --color-foreground: #08251f;
+  --color-muted: #3b564c;
+  --color-border: #b3c7bb;
+  --color-primary: #0a3a31;
+  --color-primary-hover: #14584a;
+  --color-accent: #d9f45c;
+  --color-surface: #e4f0e8;
+  --color-sage: #cfe3d5;
+  --color-pale-lime: #e5f3ac;
+  --color-feature-foreground: #f4fbf0;
+  --color-about-muted: #d2e8da;
+  --color-wordmark-accent: #b8421b;
+  --color-heading-accent: #b8421b;
+  --color-section-accent: #b8421b;
+  --color-badge: #e3ede6;
+  --color-language: #3f7a46;
 
   --font-sans: 'Bricolage Grotesque', sans-serif;
 
@@ -63,7 +63,7 @@
   --text-about-mobile: 40px;
   --text-about: clamp(38px, 4.2vw, 52px);
 
-  --shadow-toolbox: 8px 18px 30px #24463710;
+  --shadow-toolbox: 8px 18px 30px #08251f14;
   --animate-unpack: unpack 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @keyframes unpack {
@@ -86,7 +86,7 @@
     font-synthesis: none;
     scroll-behavior: smooth;
     scroll-padding-top: 28px;
-    scrollbar-color: #a9bfb2 var(--color-background);
+    scrollbar-color: var(--color-border) var(--color-background);
   }
   * {
     box-sizing: border-box;

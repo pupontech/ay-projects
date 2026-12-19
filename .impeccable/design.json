@@ -6,7 +6,7 @@
     "shadows": [
       {
         "name": "toolbox",
-        "value": "8px 18px 30px #24463710",
+        "value": "8px 18px 30px #08251f14",
         "purpose": "Ambient depth beneath the toolbox only."
       }
     ],
@@ -49,7 +49,7 @@
       "refersTo": "button-primary",
       "description": "Main action with keyboard focus and arrow nudge on hover.",
       "html": "<a class=\"button\" href=\"#projects\">Browse projects</a>",
-      "css": ".button{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:52px;padding:0 21px;background:#164a42;color:#f8faf7;border-radius:8px;text-decoration:none;font:500 14px \"Bricolage Grotesque\",sans-serif;transition:background .2s}.button:hover{background:#256557}.button:focus-visible{outline:3px solid #164a42;outline-offset:4px}"
+      "css": ".button{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:52px;padding:0 21px;background:#0a3a31;color:#fdfef9;border-radius:8px;text-decoration:none;font:500 14px \"Bricolage Grotesque\",sans-serif;transition:background .2s}.button:hover{background:#14584a}.button:focus-visible{outline:3px solid #0a3a31;outline-offset:4px}"
     },
     {
       "name": "Category filters",
@@ -57,18 +57,18 @@
       "refersTo": "filter",
       "description": "Purpose-based category controls with counts; selected and unselected states.",
       "html": "<div class=\"filters\" role=\"group\" aria-label=\"Filter projects by category\"><button aria-pressed=\"true\"><span class=\"filter-label\">All</span><span class=\"filter-count\">41</span></button><button aria-pressed=\"false\"><span class=\"filter-label\">Security &amp; repair</span><span class=\"filter-count\">7</span></button></div>",
-      "css": ".filters{display:flex;flex-wrap:wrap;gap:6px}.filters button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:#52675d;font:500 13px \"Bricolage Grotesque\",sans-serif;cursor:pointer}.filters button:hover{background:#e9f0ed;color:#173e36}.filters button[aria-pressed=true]{background:#164a42;color:#fff}.filters button[aria-pressed=true] .filter-label{text-decoration:underline;text-underline-offset:4px}.filter-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding-inline:5px;border-radius:999px;background:#e9f0ed;color:#52675d;font:600 11px \"Bricolage Grotesque\",sans-serif}.filters button[aria-pressed=true] .filter-count{background:#ffffff2b;color:#fff}.filters button:focus-visible{outline:3px solid #164a42;outline-offset:4px}@media(max-width:760px){.filters{flex-wrap:nowrap;overflow-x:auto}.filters button{flex:0 0 auto}}"
+      "css": ".filters{display:flex;flex-wrap:wrap;gap:6px}.filters button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:#3b564c;font:500 13px \"Bricolage Grotesque\",sans-serif;cursor:pointer}.filters button:hover{background:#e4f0e8;color:#08251f}.filters button[aria-pressed=true]{background:#0a3a31;color:#fff}.filters button[aria-pressed=true] .filter-label{text-decoration:underline;text-underline-offset:4px}.filter-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding-inline:5px;border-radius:999px;background:#e4f0e8;color:#3b564c;font:600 11px \"Bricolage Grotesque\",sans-serif}.filters button[aria-pressed=true] .filter-count{background:#ffffff2b;color:#fff}.filters button:focus-visible{outline:3px solid #0a3a31;outline-offset:4px}@media(max-width:760px){.filters{flex-wrap:nowrap;overflow-x:auto}.filters button{flex:0 0 auto}}"
     },
     {
       "name": "Project search",
       "kind": "input",
       "description": "Search field with mint surface and focus ring on the field container.",
       "html": "<label class=\"search\">Search projects<input type=\"search\" placeholder=\"Search projects\"></label>",
-      "css": ".search{display:flex;align-items:center;gap:8px;flex:0 1 280px;min-width:220px;margin-left:auto;padding-inline:12px;border:1px solid transparent;border-radius:6px;background:#e9f0ed;color:#52675d;font:400 14px \"Bricolage Grotesque\",sans-serif}.search:focus-within{background:#f8faf7;border-color:#164a42;outline:2px solid #164a42;outline-offset:2px}.search input{width:100%;min-width:0;background:transparent;border:0;padding:12px 0;color:#173e36;font:inherit;caret-color:#164a42}.search input::placeholder{color:#52675d}.search input:focus-visible{outline:none}"
+      "css": ".search{display:flex;align-items:center;gap:8px;flex:0 1 280px;min-width:220px;margin-left:auto;padding-inline:12px;border:1px solid transparent;border-radius:6px;background:#e4f0e8;color:#3b564c;font:400 14px \"Bricolage Grotesque\",sans-serif}.search:focus-within{background:#fdfef9;border-color:#0a3a31;outline:2px solid #0a3a31;outline-offset:2px}.search input{width:100%;min-width:0;background:transparent;border:0;padding:12px 0;color:#08251f;font:inherit;caret-color:#0a3a31}.search input::placeholder{color:#3b564c}.search input:focus-visible{outline:none}"
     }
   ],
   "narrative": {
-    "overview": "**Key Characteristics:** Paper and deep green workbench palette, lime toolbox index card, category-led project ledger, dark green About band, self-hosted Bricolage Grotesque. Utility-first Tailwind v4 markup backed by @theme tokens.",
+    "overview": "**Key Characteristics:** High-visibility workbench palette: warm paper, near-black green ink, deep emerald, signal lime, and burnt-orange accents; lime toolbox index card, category-led project ledger, dark green About band, self-hosted Bricolage Grotesque. Utility-first Tailwind v4 markup backed by @theme tokens.",
     "rules": [
       "Projects are grouped by purpose in six curated categories validated at build time."
     ],
