@@ -29,6 +29,11 @@ const featured = featuredDefs.map((item) => {
 });
 const tones = ['primary', 'sage', 'lime'] as const;
 const totalProjects = allProjects.length;
+const description = "AY Gross's practical IT tools, automations, and experiments, grouped by what they do: security and repair, IT admin, automation and self-hosting, browser extensions, web publishing, and apps.";
+const base = import.meta.env.BASE_URL;
+const homeHref = base.endsWith('/') ? base : `${base}/`;
+const faviconHref = `${base.replace(/\/$/, '')}/favicon.svg`;
+const canonicalUrl = new URL(homeHref, Astro.site ?? 'https://tools.aygross.xyz').href;
 
 const wrap = 'mx-auto w-[calc(100%-40px)] max-w-[1320px] tablet:w-[calc(100%-64px)] desktop:w-[calc(100%-112px)]';
 const sectionHeading = 'mb-5 block tablet:mb-6 tablet:flex tablet:items-baseline tablet:justify-between tablet:gap-6';
@@ -41,16 +46,22 @@ const categoryBadge = 'ml-1 inline-flex h-[22px] min-w-6 items-center justify-ce
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="AY Gross's practical IT tools, automations, and experiments, grouped by what they do: security and repair, IT admin, automation and self-hosting, browser extensions, web publishing, and apps." />
+  <meta name="description" content={description} />
   <meta name="theme-color" content="#fdfef9" />
   <title>AY Gross | IT projects</title>
-  <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.svg`} type="image/svg+xml" />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AY Gross | IT projects" />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href={faviconHref} type="image/svg+xml" />
 </head>
 <body>
   <a class="fixed left-5 top-2.5 z-10 -translate-y-24 rounded-button bg-primary px-4 py-3 text-small font-medium text-feature-foreground no-underline transition-transform duration-200 focus:translate-y-0" href="#main">Skip to content</a>
 
   <header class:list={[wrap, 'flex items-center justify-between gap-3 border-b border-border py-4 tablet:gap-6 tablet:py-7']}>
-    <a class="whitespace-nowrap text-wordmark-mobile font-bold leading-none tracking-[-0.04em] no-underline tablet:text-wordmark" href={import.meta.env.BASE_URL} aria-label="AY Gross home">
+    <a class="whitespace-nowrap text-wordmark-mobile font-bold leading-none tracking-[-0.04em] no-underline tablet:text-wordmark" href={homeHref} aria-label="AY Gross home">
       ay<span class="text-wordmark-accent">.</span>gross<span class="ml-2.5 hidden text-nav font-normal tracking-normal text-muted tablet:inline"> / builds</span>
     </a>
     <nav class="flex gap-2 tablet:gap-7" aria-label="Main navigation">
@@ -188,7 +199,7 @@ const categoryBadge = 'ml-1 inline-flex h-[22px] min-w-6 items-center justify-ce
   </main>
 
   <footer class:list={[wrap, 'flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-[22px] pb-[26px] tablet:flex-nowrap tablet:py-[30px] tablet:pb-[34px]']}>
-    <a class="whitespace-nowrap text-wordmark-footer font-bold leading-none tracking-[-0.04em] no-underline" href={import.meta.env.BASE_URL}>ay<span class="text-wordmark-accent">.</span>gross</a>
+    <a class="whitespace-nowrap text-wordmark-footer font-bold leading-none tracking-[-0.04em] no-underline" href={homeHref}>ay<span class="text-wordmark-accent">.</span>gross</a>
     <p class="order-3 m-0 w-full text-caption text-muted tablet:order-none tablet:w-auto">IT projects by AY Gross.</p>
     <a class="group inline-flex min-h-11 items-center gap-1.5 text-caption text-muted no-underline hover:text-foreground hover:underline" href="#main">
       Back to top <Icon name="arrow-up" size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5" />
