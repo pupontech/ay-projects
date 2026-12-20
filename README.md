@@ -25,11 +25,23 @@ The theme and utility imports intentionally omit Preflight to preserve browser d
 
 ## Deployment
 
-Production runs at `https://tools.aygross.xyz` on the aygross VPS through Easypanel. `astro.config.mjs` sets `site` and `base` for the root domain.
+Production runs at `https://tools.aygross.xyz` on the aygross VPS (`159.195.23.224`) through Docker Compose and Traefik alongside Easypanel. `astro.config.mjs` sets `site` and `base` for the root domain.
 
 - `Dockerfile` builds the static site with Node 24 and serves `dist/` with nginx on port 80.
 - `nginx.conf` serves long-lived caching for `/_astro/`, no-cache HTML, security headers, and a `/healthz` endpoint.
-- In Easypanel, use an App service built from this GitHub repository with the Dockerfile build, expose container port `80`, and attach the domain `tools.aygross.xyz` with HTTPS enabled.
 - `public/` is copied into the image and served from the site root (favicon and `robots.txt`).
+- On the VPS, the app is defined at `/etc/easypanel/projects/aygross/tools/code/docker-compose.yml` (Compose project `aygross_tools`, container `ep-managed-tools`, image `local/ay-projects:latest`, network `easypanel`).
+- Traefik routers `http-tools` and `https-tools` live in `/etc/easypanel/traefik/config/aygross-apps.yaml`; HTTPS uses Let's Encrypt and proxies to `ep-managed-tools:80`.
 
-The old GitHub Pages workflow has been removed; `https://pupontech.github.io/ay-projects/` is no longer updated by pushes to `main`.
+Deploy updates from the VPS checklist:
+
+```sh
+ssh aygross-vps
+cd ~/ay-projects
+git pull
+sudo docker build -t local/ay-projects:latest .
+sudo docker compose -p aygross_tools -f /etc/easypanel/projects/aygross/tools/code/docker-compose.yml up -d
+curl -fsS https://tools.aygross.xyz/healthz
+```
+
+The service currently runs via this Compose + Traefik setup and is not registered in the Easypanel dashboard. The old GitHub Pages workflow has been removed; `https://pupontech.github.io/ay-projects/` stays on its last Pages deployment and is no longer updated by pushes to `main`.
