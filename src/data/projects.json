@@ -1,16 +1,9 @@
 [
   {
-    "name": "cotabby-windows",
-    "description": "A quick, light port of Cotabby built natively for Windows",
-    "url": "https://github.com/pupontech/cotabby-windows",
-    "language": "C#",
-    "fork": true
-  },
-  {
-    "name": "retype",
-    "description": "Free, 100% local desktop autocorrect that automatically fixes typos and text typed in the wrong keyboard layout (English/Hebrew) on Linux, macOS, and Windows.",
-    "url": "https://github.com/pupontech/retype",
-    "language": "Python",
+    "name": "BOOTFIXPREMIUM_GITHUB",
+    "description": "BootFix diagnoses and repairs common Windows startup problems, including damaged boot files and stuck Safe Mode settings.",
+    "url": "https://github.com/pupontech/BOOTFIXPREMIUM_GITHUB",
+    "language": "PowerShell",
     "fork": true
   },
   {
@@ -21,25 +14,18 @@
     "fork": false
   },
   {
-    "name": "BOOTFIXPREMIUM_GITHUB",
-    "description": "BootFix diagnoses and repairs common Windows startup problems, including damaged boot files and stuck Safe Mode settings.",
-    "url": "https://github.com/pupontech/BOOTFIXPREMIUM_GITHUB",
-    "language": "PowerShell",
-    "fork": true
+    "name": "Blocker-recoveryattempter_twitter",
+    "description": "View the project on GitHub.",
+    "url": "https://github.com/pupontech/Blocker-recoveryattempter_twitter",
+    "language": "Go",
+    "fork": false
   },
   {
     "name": "capyreader",
     "description": "A smallish Android RSS reader",
     "url": "https://github.com/pupontech/capyreader",
-    "language": "Kotlin",
+    "language": "Other",
     "fork": true
-  },
-  {
-    "name": "remote-access-tool-blocker",
-    "description": "Block AnyDesk, TeamViewer, ScreenConnect, RustDesk and ~50 other remote-access tools that tech-support scammers abuse. Windows App Control signer rules built from LOLRMM, plus an optional ESET web-filter list. Pairs with SC-VirusCleaner (cleans up a PC that was already hit).",
-    "url": "https://github.com/pupontech/remote-access-tool-blocker",
-    "language": "PowerShell",
-    "fork": false
   },
   {
     "name": "quotabubble",
@@ -49,53 +35,11 @@
     "fork": true
   },
   {
-    "name": "SC-VirusCleaner",
-    "description": "Windows technician tool for removing unauthorized ScreenConnect after tech-support scams. Shows each instance's relay host, removes the ones you choose (quarantined, never deleted), quarantines leftover ScreenConnect installers, reviews startup persistence, runs KVRT/ESET/Malwarebytes, writes a report. Pairs with remote-access-tool-blocker.",
-    "url": "https://github.com/pupontech/SC-VirusCleaner",
-    "language": "PowerShell",
-    "fork": false
-  },
-  {
-    "name": "Handy-Dictionary",
-    "description": "Handy + Dictionary — a minimal fork of cjpais/Handy adding a first-class Dictionary (custom words + deterministic replacement rules).",
-    "url": "https://github.com/pupontech/Handy-Dictionary",
-    "language": "Rust",
-    "fork": false
-  },
-  {
-    "name": "pocket-casts-android",
-    "description": "Pocket Casts Android fork with high-contrast E-Ink theme and local/LLM ad skipping",
-    "url": "https://github.com/pupontech/pocket-casts-android",
-    "language": "Kotlin",
-    "fork": true
-  },
-  {
-    "name": "immich-pet-tagger",
-    "description": "Automatic pet tagging for Immich using CLIP embeddings and YOLO",
-    "url": "https://github.com/pupontech/immich-pet-tagger",
+    "name": "retype",
+    "description": "Free, 100% local desktop autocorrect that automatically fixes typos and text typed in the wrong keyboard layout (English/Hebrew) on Linux, macOS, and Windows.",
+    "url": "https://github.com/pupontech/retype",
     "language": "Python",
     "fork": true
-  },
-  {
-    "name": "egged-fast-apk",
-    "description": "Optimized login-free ARM64 route-planner build of com.egged.egg (10.2.30) with ~3s faster cold launch",
-    "url": "https://github.com/pupontech/egged-fast-apk",
-    "language": "Python",
-    "fork": false
-  },
-  {
-    "name": "rss-sorting",
-    "description": "Article-level topic labels for FreshRSS with adaptive learning, Rule Health, and an optional Capy Reader API bridge",
-    "url": "https://github.com/pupontech/rss-sorting",
-    "language": "PHP",
-    "fork": false
-  },
-  {
-    "name": "pocket-casts-patches",
-    "description": "Replayable E-Ink, local ad-skipping, and MinusPod patches for Pocket Casts Android",
-    "url": "https://github.com/pupontech/pocket-casts-patches",
-    "language": "Shell",
-    "fork": false
   },
   {
     "name": "dictate-keyboard-patches",
@@ -103,13 +47,6 @@
     "url": "https://github.com/pupontech/dictate-keyboard-patches",
     "language": "Shell",
     "fork": false
-  },
-  {
-    "name": "MinusPod",
-    "description": "MinusPod is a self-hosted server that removes ads before you ever hit play",
-    "url": "https://github.com/pupontech/MinusPod",
-    "language": "Python",
-    "fork": true
   },
   {
     "name": "cloudflared-update",
@@ -133,10 +70,24 @@
     "fork": true
   },
   {
+    "name": "MinusPod",
+    "description": "MinusPod is a self-hosted server that removes ads before you ever hit play",
+    "url": "https://github.com/pupontech/MinusPod",
+    "language": "Python",
+    "fork": true
+  },
+  {
     "name": "remote-access-tool-blocker-eset",
     "description": "Optional ESET layer for Remote Access Tool Blocker: builds ESET's List of blocked addresses for the websites of AnyDesk, TeamViewer, ScreenConnect, RustDesk and ~50 other remote-access tools scammers abuse. Script-gui window; the import into ESET is by hand.",
     "url": "https://github.com/pupontech/remote-access-tool-blocker-eset",
     "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "pocket-casts-patches",
+    "description": "Replayable E-Ink, local ad-skipping, and MinusPod patches for Pocket Casts Android",
+    "url": "https://github.com/pupontech/pocket-casts-patches",
+    "language": "Shell",
     "fork": false
   },
   {
@@ -154,17 +105,24 @@
     "fork": false
   },
   {
-    "name": "pigeonpod-cookie-automation",
-    "description": "Automated YouTube cookie rotation watchdog (Linux/systemd) and scheduled Firefox cookie refresher (Windows -> NAS) for PigeonPod",
-    "url": "https://github.com/pupontech/pigeonpod-cookie-automation",
+    "name": "Flyoobe",
+    "description": "Flyby11 Classic: Windows 10 to 11 in-place upgrade helper for unsupported PCs, with base-language Fido ISO download",
+    "url": "https://github.com/pupontech/Flyoobe",
+    "language": "Other",
+    "fork": true
+  },
+  {
+    "name": "egged-fast-apk",
+    "description": "Optimized login-free ARM64 route-planner build of com.egged.egg (10.2.30) with ~3s faster cold launch",
+    "url": "https://github.com/pupontech/egged-fast-apk",
     "language": "Python",
     "fork": false
   },
   {
-    "name": "Flyoobe",
-    "description": "Flyby11 Classic: Windows 10 to 11 in-place upgrade helper for unsupported PCs, with base-language Fido ISO download",
-    "url": "https://github.com/pupontech/Flyoobe",
-    "language": "C#",
+    "name": "pocket-casts-android",
+    "description": "Pocket Casts Android fork with high-contrast E-Ink theme and local/LLM ad skipping",
+    "url": "https://github.com/pupontech/pocket-casts-android",
+    "language": "Kotlin",
     "fork": true
   },
   {
@@ -175,24 +133,38 @@
     "fork": false
   },
   {
-    "name": "new-recovery-client",
-    "description": "Windows utility that creates a standard recovery-folder structure per client via Explorer right-click. Originated as a Post Haste template (https://www.digitalrebellion.com/posthaste/).",
-    "url": "https://github.com/pupontech/new-recovery-client",
-    "language": "PowerShell",
-    "fork": false
+    "name": "immich-pet-tagger",
+    "description": "Automatic pet tagging for Immich using CLIP embeddings and YOLO",
+    "url": "https://github.com/pupontech/immich-pet-tagger",
+    "language": "Python",
+    "fork": true
   },
   {
-    "name": "tidsro",
-    "description": "A calm desktop timer & alarm for Windows",
-    "url": "https://github.com/pupontech/tidsro",
-    "language": "C#",
-    "fork": true
+    "name": "pigeonpod-cookie-automation",
+    "description": "Automated YouTube cookie rotation watchdog (Linux/systemd) and scheduled Firefox cookie refresher (Windows -> NAS) for PigeonPod",
+    "url": "https://github.com/pupontech/pigeonpod-cookie-automation",
+    "language": "Python",
+    "fork": false
   },
   {
     "name": "gws-archive-user",
     "description": "Claude skill / checklist: archive a Google Workspace user without their email address bouncing.",
     "url": "https://github.com/pupontech/gws-archive-user",
     "language": "Other",
+    "fork": false
+  },
+  {
+    "name": "tidsro",
+    "description": "A calm desktop timer & alarm for Windows",
+    "url": "https://github.com/pupontech/tidsro",
+    "language": "Other",
+    "fork": true
+  },
+  {
+    "name": "rss-sorting",
+    "description": "Article-level topic labels for FreshRSS with adaptive learning, Rule Health, and an optional Capy Reader API bridge",
+    "url": "https://github.com/pupontech/rss-sorting",
+    "language": "PHP",
     "fork": false
   },
   {
@@ -203,9 +175,44 @@
     "fork": false
   },
   {
+    "name": "Script-Gui-Architecture",
+    "description": "View the project on GitHub.",
+    "url": "https://github.com/pupontech/Script-Gui-Architecture",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "outlook-copy-link",
+    "description": "View the project on GitHub.",
+    "url": "https://github.com/pupontech/outlook-copy-link",
+    "language": "JavaScript",
+    "fork": false
+  },
+  {
     "name": "windows-pitr-config",
     "description": "Needs testing: Stefan (henmedia) Windows PITR Config with added user-file backup and selective restore. Test with disposable data first.",
     "url": "https://github.com/pupontech/windows-pitr-config",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "remote-access-tool-blocker",
+    "description": "Block AnyDesk, TeamViewer, ScreenConnect, RustDesk and ~50 other remote-access tools that tech-support scammers abuse. Windows App Control signer rules built from LOLRMM, plus an optional ESET web-filter list. Pairs with SC-VirusCleaner (cleans up a PC that was already hit).",
+    "url": "https://github.com/pupontech/remote-access-tool-blocker",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "cotabby-windows",
+    "description": "A quick, light port of Cotabby built natively for Windows",
+    "url": "https://github.com/pupontech/cotabby-windows",
+    "language": "C#",
+    "fork": true
+  },
+  {
+    "name": "new-recovery-client",
+    "description": "Windows utility that creates a standard recovery-folder structure per client via Explorer right-click. Originated as a Post Haste template (https://www.digitalrebellion.com/posthaste/).",
+    "url": "https://github.com/pupontech/new-recovery-client",
     "language": "PowerShell",
     "fork": false
   },
@@ -214,20 +221,6 @@
     "description": "Unofficial Windows testing prototype: unified two-account Splashtop computer lists, isolated console logins and official-client handoff",
     "url": "https://github.com/pupontech/splashtop-unified-launcher",
     "language": "Other",
-    "fork": false
-  },
-  {
-    "name": "ghost-cms-template-injector",
-    "description": "Manifest V3 Chromium extension that injects validated templates (presets) into Ghost CMS Admin posts and pages.",
-    "url": "https://github.com/pupontech/ghost-cms-template-injector",
-    "language": "TypeScript",
-    "fork": false
-  },
-  {
-    "name": "windows-performance-diagnostics-toolkit",
-    "description": "Safety-first, read-only Windows performance diagnostics toolkit",
-    "url": "https://github.com/pupontech/windows-performance-diagnostics-toolkit",
-    "language": "PowerShell",
     "fork": false
   },
   {
@@ -259,6 +252,20 @@
     "fork": false
   },
   {
+    "name": "aygrossphotography",
+    "description": "View the project on GitHub.",
+    "url": "https://github.com/pupontech/aygrossphotography",
+    "language": "Astro",
+    "fork": false
+  },
+  {
+    "name": "Handy-Dictionary",
+    "description": "Handy + Dictionary — a minimal fork of cjpais/Handy adding a first-class Dictionary (custom words + deterministic replacement rules).",
+    "url": "https://github.com/pupontech/Handy-Dictionary",
+    "language": "Rust",
+    "fork": false
+  },
+  {
     "name": "eset-home-aem-deploy",
     "description": "Silent ESET home security deployment scripts for Splashtop AEM",
     "url": "https://github.com/pupontech/eset-home-aem-deploy",
@@ -269,6 +276,27 @@
     "name": "ghost-cms-to-markdown",
     "description": "Export Ghost CMS content to portable Markdown",
     "url": "https://github.com/pupontech/ghost-cms-to-markdown",
+    "language": "TypeScript",
+    "fork": false
+  },
+  {
+    "name": "windows-performance-diagnostics-toolkit",
+    "description": "Safety-first, read-only Windows performance diagnostics toolkit",
+    "url": "https://github.com/pupontech/windows-performance-diagnostics-toolkit",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "SC-VirusCleaner",
+    "description": "Windows technician tool for removing unauthorized ScreenConnect after tech-support scams. Shows each instance's relay host, removes the ones you choose (quarantined, never deleted), quarantines leftover ScreenConnect installers, reviews startup persistence, runs KVRT/ESET/Malwarebytes, writes a report. Pairs with remote-access-tool-blocker.",
+    "url": "https://github.com/pupontech/SC-VirusCleaner",
+    "language": "PowerShell",
+    "fork": false
+  },
+  {
+    "name": "ghost-cms-template-injector",
+    "description": "Manifest V3 Chromium extension that injects validated templates (presets) into Ghost CMS Admin posts and pages.",
+    "url": "https://github.com/pupontech/ghost-cms-template-injector",
     "language": "TypeScript",
     "fork": false
   },
@@ -305,6 +333,13 @@
     "description": "Personal RSS feed powered by GitHub Issues, Actions, and Pages",
     "url": "https://github.com/pupontech/personal-rss",
     "language": "JavaScript",
+    "fork": false
+  },
+  {
+    "name": "last-used-tracker",
+    "description": "View the project on GitHub.",
+    "url": "https://github.com/pupontech/last-used-tracker",
+    "language": "Batchfile",
     "fork": false
   }
 ]

@@ -11,9 +11,9 @@ npm run dev
 
 ## Update projects
 
-With GitHub CLI installed and authenticated, run `npm run sync`. This reads public repository metadata only, saves it to `src/data/projects.json`, and never exposes a token to visitors. Commit the updated file to deploy.
+The VPS checks public repositories owned by pupontech every 15 minutes using the GitHub API without credentials. It includes forks and repositories without descriptions, skips archived repositories and ay-projects, and displays uncategorized entries under More projects. A successful refresh removes entries that are no longer public. Run `npm run sync` to refresh the local snapshot. Production refreshes a temporary copy and never pushes data to GitHub.
 
-Projects are grouped by purpose in `src/data/categories.json`. Every public project must appear in exactly one category there, in the order it should be listed. `npm run build` fails with a clear message if a project is missing or duplicated, and `npm run sync` prints a reminder for new repositories that still need a category. Featured projects and their headlines are curated in `src/pages/index.astro`.
+Edit src/data/categories.json to curate groups and src/pages/index.astro to feature tools. Missing repositories are skipped. Duplicate assignments fail the build.
 
 ## Styling and components
 
@@ -33,15 +33,22 @@ Production runs at `https://tools.aygross.xyz` on the aygross VPS (`159.195.23.2
 - On the VPS, the app is defined at `/etc/easypanel/projects/aygross/tools/code/docker-compose.yml` (Compose project `aygross_tools`, container `ep-managed-tools`, image `local/ay-projects:latest`, network `easypanel`).
 - Traefik routers `http-tools` and `https-tools` live in `/etc/easypanel/traefik/config/aygross-apps.yaml`; HTTPS uses Let's Encrypt and proxies to `ep-managed-tools:80`.
 
-Deploy updates from the VPS checklist:
+The systemd timer runs scripts/refresh.sh against a root-owned source snapshot. A digest of the snapshot and fetched data avoids unnecessary builds. The script checks project links before deployment and restores the previous image if deployment or live HTML verification fails.
+
+To install a reviewed site or category change on the VPS, run these commands from the Linux checkout. The timer refreshes metadata only and does not pull source code. Docker must have node:22-alpine available for the fetch step.
 
 ```sh
-ssh aygross-vps
-cd ~/ay-projects
-git pull
-sudo docker build -t local/ay-projects:latest .
-sudo docker compose -p aygross_tools -f /etc/easypanel/projects/aygross/tools/code/docker-compose.yml up -d
-curl -fsS https://tools.aygross.xyz/healthz
+git pull --ff-only
+sudo install -d /opt/ay-projects-sync
+git archive HEAD | sudo tee /opt/ay-projects-sync/site.tar.new >/dev/null
+sudo mv /opt/ay-projects-sync/site.tar.new /opt/ay-projects-sync/site.tar
+sudo install -m 644 scripts/refresh.sh /opt/ay-projects-sync/
+sudo install -m 644 scripts/ay-projects-sync.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl start ay-projects-sync.service
+sudo systemctl enable --now ay-projects-sync.timer
+systemctl list-timers ay-projects-sync.timer
+sudo journalctl -u ay-projects-sync.service -n 20
 ```
 
 The service currently runs via this Compose + Traefik setup and is not registered in the Easypanel dashboard. The old GitHub Pages workflow has been removed; `https://pupontech.github.io/ay-projects/` stays on its last Pages deployment and is no longer updated by pushes to `main`.

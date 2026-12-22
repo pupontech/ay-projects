@@ -6,7 +6,7 @@ export function buildProjectGroups(projects: Project[], categories: Category[]):
   const groups: ProjectGroup[] = [];
 
   for (const category of categories) {
-    const items = category.projects.map((name) => {
+    const items = category.projects.filter(name => byName.has(name)).map((name) => {
       const project = byName.get(name);
       if (!project) {
         throw new Error(`Category "${category.id}" references unknown project "${name}".`);
@@ -17,6 +17,7 @@ export function buildProjectGroups(projects: Project[], categories: Category[]):
       seen.add(name);
       return project;
     });
+    if (!items.length) continue;
     groups.push({
       id: category.id,
       label: category.label,
@@ -25,9 +26,14 @@ export function buildProjectGroups(projects: Project[], categories: Category[]):
     });
   }
 
-  const missing = projects.filter((project) => !seen.has(project.name)).map((project) => project.name);
-  if (missing.length > 0) {
-    throw new Error(`Projects missing from src/data/categories.json: ${missing.join(', ')}`);
+  const other = projects.filter(project => !seen.has(project.name));
+  if (other.length) {
+    groups.unshift({
+      id: 'more',
+      label: 'More projects',
+      blurb: 'Other public repositories, newest first.',
+      items: other,
+    });
   }
 
   return groups;
