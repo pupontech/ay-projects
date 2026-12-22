@@ -17,7 +17,7 @@ const allProjects = projects as Project[];
 const groups = buildProjectGroups(allProjects, categoriesData as Category[]);
 const groupByProject = new Map(groups.flatMap((group) => group.items.map((project) => [project.name, group] as const)));
 const featuredDefs = [
-  { name: 'screenconnect-cleanup', title: 'Remove unwanted ScreenConnect installs.', label: 'ScreenConnect Cleanup' },
+  { name: 'SC-VirusCleaner', title: 'Remove unwanted ScreenConnect installs.', label: 'ScreenConnect Cleanup' },
   { name: 'printer-installer', title: 'Install and test printer drivers.', label: 'Printer Installer' },
   { name: 'remote-access-tool-blocker', title: 'Block remote-access tools used by scammers.', label: 'Remote Access Tool Blocker' },
 ];

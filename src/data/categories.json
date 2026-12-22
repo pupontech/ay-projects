@@ -4,9 +4,10 @@
     "label": "Security & repair",
     "blurb": "Cleanup, blocking, diagnostics, and recovery tools for compromised or misbehaving systems.",
     "projects": [
-      "screenconnect-cleanup",
+      "SC-VirusCleaner",
+      "BOOTFIXPREMIUM_GITHUB",
+      "remote-access-tool-blocker-eset",
       "remote-access-tool-blocker",
-      "remote-access-tool-blocker-script",
       "windows-performance-diagnostics-toolkit",
       "gws-compromise-hunt-skill",
       "windows-pitr-config",
@@ -18,6 +19,9 @@
     "label": "IT admin & setup",
     "blurb": "Installers, deployment scripts, and handover workflows for Windows, Google Workspace, and client machines.",
     "projects": [
+      "RoboPaste",
+      "UsbSpeedWatch",
+      "cloudflared-update",
       "printer-installer",
       "new-recovery-client",
       "eset-home-aem-deploy",
@@ -31,15 +35,15 @@
     "label": "Automation & self-hosting",
     "blurb": "Scripts and small services that keep feeds, photos, bookmarks, and personal data moving.",
     "projects": [
+      "MinusPod",
+      "visual-step-guide",
       "pigeonpod-cookie-automation",
       "immich-pet-tagger",
       "rss-sorting",
       "raindrop-obsidian-weekly-sniff",
       "apartment-hunt-whatsapp-to-notion",
       "personal-rss",
-      "personal-rss-template",
-      "echo",
-      "x3photogallery"
+      "personal-rss-template"
     ]
   },
   {
@@ -47,10 +51,10 @@
     "label": "Browser extensions",
     "blurb": "Small additions for Chrome, Chromium, and Firefox.",
     "projects": [
+      "Chrome-Multi-Account-Containers",
       "ghost-cms-template-injector",
       "chrome-backspace-back",
-      "Syncmark",
-      "ente-auth-extension"
+      "Syncmark"
     ]
   },
   {
@@ -60,8 +64,6 @@
     "projects": [
       "ay-gross",
       "website-business",
-      "horizon",
-      "briar",
       "ghost-cms-to-markdown"
     ]
   },
@@ -70,16 +72,17 @@
     "label": "Apps & experiments",
     "blurb": "Desktop apps, mobile builds, media viewers, and other standalone utilities.",
     "projects": [
+      "retype",
+      "capyreader",
+      "quotabubble",
+      "pocket-casts-patches",
+      "dictate-keyboard-patches",
+      "sponsorsieve-dimensity1080",
       "egged-fast-apk",
       "pocket-casts-android",
       "tidsro",
       "Handy-Dictionary",
-      "cotabby-windows",
-      "Handy",
-      "Stash",
-      "chatlume",
-      "stream",
-      "Deals"
+      "cotabby-windows"
     ]
   }
 ]
