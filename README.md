@@ -11,7 +11,7 @@ npm run dev
 
 ## Update projects
 
-The VPS checks public repositories owned by pupontech every 15 minutes using the GitHub API without credentials. It includes forks and repositories without descriptions, skips archived repositories and ay-projects, and displays uncategorized entries under More projects. A successful refresh removes entries that are no longer public. Run `npm run sync` to refresh the local snapshot. Production refreshes a temporary copy and never pushes data to GitHub.
+The VPS checks public repositories owned by pupontech every 15 minutes using the GitHub API without credentials. It includes forks and repositories without descriptions, skips archived repositories and ay-projects, and automatically groups new projects by GitHub topics, repository name, description, then language. Unclear matches go to Apps & experiments. Manual assignments always win. Run `node --experimental-strip-types --test scripts/categories.test.mjs` to test the rules. A successful refresh removes entries that are no longer public. Run `npm run sync` to refresh the local snapshot. Production refreshes a temporary copy and never pushes data to GitHub.
 
 Edit src/data/categories.json to curate groups and src/pages/index.astro to feature tools. Missing repositories are skipped. Duplicate assignments fail the build.
 

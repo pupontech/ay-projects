@@ -21,13 +21,20 @@ for (let page = 1; ; page++) {
 
 // Use README summaries where the repository description is just a name or keyword.
 const summaries = new Map([
+  ['Blocker-recoveryattempter_twitter', 'Repairs Windows Secure Boot databases after a BIOS reset for BitLocker boot recovery.'],
+  ['Script-Gui-Architecture', 'Adds a Windows GUI to existing PowerShell technician tools.'],
+  ['last-used-tracker', 'Checks installed programs against Windows registry and file timestamps to estimate when each was last used.'],
+  ['outlook-copy-link', 'Outlook add-in for copying a link to a message.'],
   ['UsbSpeedWatch', 'Shows USB drive connection speeds in the Windows tray and warns when a drive connects below its expected speed.'],
   ['BOOTFIXPREMIUM_GITHUB', 'BootFix diagnoses and repairs common Windows startup problems, including damaged boot files and stuck Safe Mode settings.'],
 ]);
 
 const projects = repos.filter(p => !p.archived && p.name !== 'ay-projects').map(p => ({
   name: p.name,
-  description: summaries.get(p.name) ?? (p.description?.trim() || 'View the project on GitHub.'),
+  description: (!p.description?.trim() || ['UsbSpeedWatch', 'BOOTFIXPREMIUM_GITHUB'].includes(p.name))
+    ? summaries.get(p.name) ?? 'View the project on GitHub.'
+    : p.description.trim(),
+  topics: [...(p.topics ?? [])].sort(),
   url: `https://github.com/pupontech/${p.name}`,
   language: p.language ?? 'Other',
   fork: p.fork,

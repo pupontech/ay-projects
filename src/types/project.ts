@@ -4,6 +4,7 @@ export interface Project {
   url: string;
   language: string;
   fork: boolean;
+  topics?: string[];
 }
 
 export interface Category {

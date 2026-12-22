@@ -2,6 +2,7 @@
   {
     "name": "BOOTFIXPREMIUM_GITHUB",
     "description": "BootFix diagnoses and repairs common Windows startup problems, including damaged boot files and stuck Safe Mode settings.",
+    "topics": [],
     "url": "https://github.com/pupontech/BOOTFIXPREMIUM_GITHUB",
     "language": "PowerShell",
     "fork": true
@@ -9,13 +10,15 @@
   {
     "name": "RoboPaste",
     "description": "A simple Windows right-click copy window on top of robocopy with automatic drive-aware flags and verification.",
+    "topics": [],
     "url": "https://github.com/pupontech/RoboPaste",
     "language": "PowerShell",
     "fork": false
   },
   {
     "name": "Blocker-recoveryattempter_twitter",
-    "description": "View the project on GitHub.",
+    "description": "Repairs Windows Secure Boot databases after a BIOS reset for BitLocker boot recovery.",
+    "topics": [],
     "url": "https://github.com/pupontech/Blocker-recoveryattempter_twitter",
     "language": "Go",
     "fork": false
@@ -23,6 +26,7 @@
   {
     "name": "capyreader",
     "description": "A smallish Android RSS reader",
+    "topics": [],
     "url": "https://github.com/pupontech/capyreader",
     "language": "Other",
     "fork": true
@@ -30,6 +34,7 @@
   {
     "name": "quotabubble",
     "description": "A lightweight floating desktop widget for your AI coding usage limits (Claude Code, Codex, Antigravity, Copilot, DeepSeek, OpenRouter).",
+    "topics": [],
     "url": "https://github.com/pupontech/quotabubble",
     "language": "Python",
     "fork": true
@@ -37,6 +42,7 @@
   {
     "name": "retype",
     "description": "Free, 100% local desktop autocorrect that automatically fixes typos and text typed in the wrong keyboard layout (English/Hebrew) on Linux, macOS, and Windows.",
+    "topics": [],
     "url": "https://github.com/pupontech/retype",
     "language": "Python",
     "fork": true
@@ -44,6 +50,13 @@
   {
     "name": "dictate-keyboard-patches",
     "description": "Replayable E-Ink, Dimensity 1080 model tuning, and HiBreak Pro hardware-button patches for DictateKeyboard",
+    "topics": [
+      "android",
+      "dictate-keyboard",
+      "dimensity-1080",
+      "e-ink",
+      "hibreak-pro"
+    ],
     "url": "https://github.com/pupontech/dictate-keyboard-patches",
     "language": "Shell",
     "fork": false
@@ -51,6 +64,7 @@
   {
     "name": "cloudflared-update",
     "description": "Update the cloudflared (Cloudflare Tunnel) Windows service from an RMM or on the PC: signature-checked MSI, rollback, one result line. PowerShell 5.1.",
+    "topics": [],
     "url": "https://github.com/pupontech/cloudflared-update",
     "language": "PowerShell",
     "fork": false
@@ -58,6 +72,7 @@
   {
     "name": "UsbSpeedWatch",
     "description": "Shows USB drive connection speeds in the Windows tray and warns when a drive connects below its expected speed.",
+    "topics": [],
     "url": "https://github.com/pupontech/UsbSpeedWatch",
     "language": "C#",
     "fork": true
@@ -65,6 +80,7 @@
   {
     "name": "Chrome-Multi-Account-Containers",
     "description": "Chrome Multi-Account Containers lets you keep parts of your online life separated into color-coded tabs that preserve your privacy. Cookies are separated by container, allowing you to use the web with multiple identities or accounts simultaneously.",
+    "topics": [],
     "url": "https://github.com/pupontech/Chrome-Multi-Account-Containers",
     "language": "JavaScript",
     "fork": true
@@ -72,6 +88,7 @@
   {
     "name": "MinusPod",
     "description": "MinusPod is a self-hosted server that removes ads before you ever hit play",
+    "topics": [],
     "url": "https://github.com/pupontech/MinusPod",
     "language": "Python",
     "fork": true
@@ -79,6 +96,7 @@
   {
     "name": "remote-access-tool-blocker-eset",
     "description": "Optional ESET layer for Remote Access Tool Blocker: builds ESET's List of blocked addresses for the websites of AnyDesk, TeamViewer, ScreenConnect, RustDesk and ~50 other remote-access tools scammers abuse. Script-gui window; the import into ESET is by hand.",
+    "topics": [],
     "url": "https://github.com/pupontech/remote-access-tool-blocker-eset",
     "language": "PowerShell",
     "fork": false
@@ -86,6 +104,7 @@
   {
     "name": "pocket-casts-patches",
     "description": "Replayable E-Ink, local ad-skipping, and MinusPod patches for Pocket Casts Android",
+    "topics": [],
     "url": "https://github.com/pupontech/pocket-casts-patches",
     "language": "Shell",
     "fork": false
@@ -93,6 +112,7 @@
   {
     "name": "sponsorsieve-dimensity1080",
     "description": "Compact 7-layer block-attention distilled SponsorSieve INT8 model tuned for MediaTek Dimensity 1080",
+    "topics": [],
     "url": "https://github.com/pupontech/sponsorsieve-dimensity1080",
     "language": "Python",
     "fork": false
@@ -100,6 +120,7 @@
   {
     "name": "visual-step-guide",
     "description": "Vendor-agnostic Agent Skill for generating calm, plain-language, illustrated HTML step-by-step guides",
+    "topics": [],
     "url": "https://github.com/pupontech/visual-step-guide",
     "language": "HTML",
     "fork": false
@@ -107,6 +128,7 @@
   {
     "name": "Flyoobe",
     "description": "Flyby11 Classic: Windows 10 to 11 in-place upgrade helper for unsupported PCs, with base-language Fido ISO download",
+    "topics": [],
     "url": "https://github.com/pupontech/Flyoobe",
     "language": "Other",
     "fork": true
@@ -114,6 +136,7 @@
   {
     "name": "egged-fast-apk",
     "description": "Optimized login-free ARM64 route-planner build of com.egged.egg (10.2.30) with ~3s faster cold launch",
+    "topics": [],
     "url": "https://github.com/pupontech/egged-fast-apk",
     "language": "Python",
     "fork": false
@@ -121,6 +144,13 @@
   {
     "name": "pocket-casts-android",
     "description": "Pocket Casts Android fork with high-contrast E-Ink theme and local/LLM ad skipping",
+    "topics": [
+      "ad-skipping",
+      "android",
+      "e-ink",
+      "pocket-casts",
+      "vosk"
+    ],
     "url": "https://github.com/pupontech/pocket-casts-android",
     "language": "Kotlin",
     "fork": true
@@ -128,6 +158,7 @@
   {
     "name": "printer-installer",
     "description": "Windows technician tool: finds a printer, picks the best manufacturer driver (or driverless IPP), installs print + scan, tests, undoes on failure, and pushes the same install to other PCs.",
+    "topics": [],
     "url": "https://github.com/pupontech/printer-installer",
     "language": "PowerShell",
     "fork": false
@@ -135,6 +166,7 @@
   {
     "name": "immich-pet-tagger",
     "description": "Automatic pet tagging for Immich using CLIP embeddings and YOLO",
+    "topics": [],
     "url": "https://github.com/pupontech/immich-pet-tagger",
     "language": "Python",
     "fork": true
@@ -142,6 +174,7 @@
   {
     "name": "pigeonpod-cookie-automation",
     "description": "Automated YouTube cookie rotation watchdog (Linux/systemd) and scheduled Firefox cookie refresher (Windows -> NAS) for PigeonPod",
+    "topics": [],
     "url": "https://github.com/pupontech/pigeonpod-cookie-automation",
     "language": "Python",
     "fork": false
@@ -149,6 +182,7 @@
   {
     "name": "gws-archive-user",
     "description": "Claude skill / checklist: archive a Google Workspace user without their email address bouncing.",
+    "topics": [],
     "url": "https://github.com/pupontech/gws-archive-user",
     "language": "Other",
     "fork": false
@@ -156,6 +190,7 @@
   {
     "name": "tidsro",
     "description": "A calm desktop timer & alarm for Windows",
+    "topics": [],
     "url": "https://github.com/pupontech/tidsro",
     "language": "Other",
     "fork": true
@@ -163,6 +198,7 @@
   {
     "name": "rss-sorting",
     "description": "Article-level topic labels for FreshRSS with adaptive learning, Rule Health, and an optional Capy Reader API bridge",
+    "topics": [],
     "url": "https://github.com/pupontech/rss-sorting",
     "language": "PHP",
     "fork": false
@@ -170,20 +206,23 @@
   {
     "name": "gws-compromise-hunt-skill",
     "description": "Read-only Google Workspace compromise investigation skill with offline CSV triage and synthetic examples",
+    "topics": [],
     "url": "https://github.com/pupontech/gws-compromise-hunt-skill",
     "language": "Python",
     "fork": false
   },
   {
     "name": "Script-Gui-Architecture",
-    "description": "View the project on GitHub.",
+    "description": "Adds a Windows GUI to existing PowerShell technician tools.",
+    "topics": [],
     "url": "https://github.com/pupontech/Script-Gui-Architecture",
     "language": "PowerShell",
     "fork": false
   },
   {
     "name": "outlook-copy-link",
-    "description": "View the project on GitHub.",
+    "description": "Outlook add-in for copying a link to a message.",
+    "topics": [],
     "url": "https://github.com/pupontech/outlook-copy-link",
     "language": "JavaScript",
     "fork": false
@@ -191,6 +230,7 @@
   {
     "name": "windows-pitr-config",
     "description": "Needs testing: Stefan (henmedia) Windows PITR Config with added user-file backup and selective restore. Test with disposable data first.",
+    "topics": [],
     "url": "https://github.com/pupontech/windows-pitr-config",
     "language": "PowerShell",
     "fork": false
@@ -198,6 +238,20 @@
   {
     "name": "remote-access-tool-blocker",
     "description": "Block AnyDesk, TeamViewer, ScreenConnect, RustDesk and ~50 other remote-access tools that tech-support scammers abuse. Windows App Control signer rules built from LOLRMM, plus an optional ESET web-filter list. Pairs with SC-VirusCleaner (cleans up a PC that was already hit).",
+    "topics": [
+      "app-control",
+      "application-control",
+      "blue-team",
+      "eset",
+      "lolrmm",
+      "powershell",
+      "remote-access",
+      "rmm",
+      "scam-prevention",
+      "tech-support-scam",
+      "wdac",
+      "windows"
+    ],
     "url": "https://github.com/pupontech/remote-access-tool-blocker",
     "language": "PowerShell",
     "fork": false
@@ -205,6 +259,7 @@
   {
     "name": "cotabby-windows",
     "description": "A quick, light port of Cotabby built natively for Windows",
+    "topics": [],
     "url": "https://github.com/pupontech/cotabby-windows",
     "language": "C#",
     "fork": true
@@ -212,6 +267,7 @@
   {
     "name": "new-recovery-client",
     "description": "Windows utility that creates a standard recovery-folder structure per client via Explorer right-click. Originated as a Post Haste template (https://www.digitalrebellion.com/posthaste/).",
+    "topics": [],
     "url": "https://github.com/pupontech/new-recovery-client",
     "language": "PowerShell",
     "fork": false
@@ -219,6 +275,13 @@
   {
     "name": "splashtop-unified-launcher",
     "description": "Unofficial Windows testing prototype: unified two-account Splashtop computer lists, isolated console logins and official-client handoff",
+    "topics": [
+      "multi-account",
+      "splashtop-business",
+      "webview2",
+      "windows",
+      "wpf"
+    ],
     "url": "https://github.com/pupontech/splashtop-unified-launcher",
     "language": "Other",
     "fork": false
@@ -226,6 +289,7 @@
   {
     "name": "chrome-backspace-back",
     "description": "Tiny Backspace navigation utility with synced website exclusions; maintained fork of oslego/chrome-backspace-back",
+    "topics": [],
     "url": "https://github.com/pupontech/chrome-backspace-back",
     "language": "JavaScript",
     "fork": true
@@ -233,6 +297,7 @@
   {
     "name": "ay-gross",
     "description": "AY Gross personal site and portfolio; current Astro site plus historical HTML versions",
+    "topics": [],
     "url": "https://github.com/pupontech/ay-gross",
     "language": "MDX",
     "fork": false
@@ -240,6 +305,7 @@
   {
     "name": "website-business",
     "description": "Planning and delivery repository for a lean Astro and Ghost website business",
+    "topics": [],
     "url": "https://github.com/pupontech/website-business",
     "language": "JavaScript",
     "fork": false
@@ -247,6 +313,7 @@
   {
     "name": "file-recovery-flow",
     "description": "Safe Windows data-recovery workflow automation for File Scavenger and R-Studio",
+    "topics": [],
     "url": "https://github.com/pupontech/file-recovery-flow",
     "language": "Other",
     "fork": false
@@ -254,6 +321,7 @@
   {
     "name": "aygrossphotography",
     "description": "View the project on GitHub.",
+    "topics": [],
     "url": "https://github.com/pupontech/aygrossphotography",
     "language": "Astro",
     "fork": false
@@ -261,6 +329,7 @@
   {
     "name": "Handy-Dictionary",
     "description": "Handy + Dictionary — a minimal fork of cjpais/Handy adding a first-class Dictionary (custom words + deterministic replacement rules).",
+    "topics": [],
     "url": "https://github.com/pupontech/Handy-Dictionary",
     "language": "Rust",
     "fork": false
@@ -268,6 +337,7 @@
   {
     "name": "eset-home-aem-deploy",
     "description": "Silent ESET home security deployment scripts for Splashtop AEM",
+    "topics": [],
     "url": "https://github.com/pupontech/eset-home-aem-deploy",
     "language": "PowerShell",
     "fork": false
@@ -275,6 +345,7 @@
   {
     "name": "ghost-cms-to-markdown",
     "description": "Export Ghost CMS content to portable Markdown",
+    "topics": [],
     "url": "https://github.com/pupontech/ghost-cms-to-markdown",
     "language": "TypeScript",
     "fork": false
@@ -282,6 +353,7 @@
   {
     "name": "windows-performance-diagnostics-toolkit",
     "description": "Safety-first, read-only Windows performance diagnostics toolkit",
+    "topics": [],
     "url": "https://github.com/pupontech/windows-performance-diagnostics-toolkit",
     "language": "PowerShell",
     "fork": false
@@ -289,6 +361,7 @@
   {
     "name": "SC-VirusCleaner",
     "description": "Windows technician tool for removing unauthorized ScreenConnect after tech-support scams. Shows each instance's relay host, removes the ones you choose (quarantined, never deleted), quarantines leftover ScreenConnect installers, reviews startup persistence, runs KVRT/ESET/Malwarebytes, writes a report. Pairs with remote-access-tool-blocker.",
+    "topics": [],
     "url": "https://github.com/pupontech/SC-VirusCleaner",
     "language": "PowerShell",
     "fork": false
@@ -296,6 +369,14 @@
   {
     "name": "ghost-cms-template-injector",
     "description": "Manifest V3 Chromium extension that injects validated templates (presets) into Ghost CMS Admin posts and pages.",
+    "topics": [
+      "browser-extension",
+      "chromium-extension",
+      "ghost",
+      "ghost-cms",
+      "manifest-v3",
+      "typescript"
+    ],
     "url": "https://github.com/pupontech/ghost-cms-template-injector",
     "language": "TypeScript",
     "fork": false
@@ -303,6 +384,7 @@
   {
     "name": "apartment-hunt-whatsapp-to-notion",
     "description": "Extract apartment listings from WhatsApp chat exports and push to Notion. Compatible with Hermes Agent and Claude Code.",
+    "topics": [],
     "url": "https://github.com/pupontech/apartment-hunt-whatsapp-to-notion",
     "language": "Python",
     "fork": false
@@ -310,6 +392,7 @@
   {
     "name": "raindrop-obsidian-weekly-sniff",
     "description": "PowerShell automation that imports Raindrop Unsorted bookmarks into an Obsidian Weekly Sniff draft.",
+    "topics": [],
     "url": "https://github.com/pupontech/raindrop-obsidian-weekly-sniff",
     "language": "PowerShell",
     "fork": false
@@ -317,6 +400,7 @@
   {
     "name": "Syncmark",
     "description": "Open-source, self-hosted bookmark sync across Chromium browsers (Brave, Chrome, Helium, Edge). Real-time, no vendor lock-in.",
+    "topics": [],
     "url": "https://github.com/pupontech/Syncmark",
     "language": "JavaScript",
     "fork": true
@@ -324,6 +408,13 @@
   {
     "name": "personal-rss-template",
     "description": "Create a personal RSS feed with GitHub Issues, Actions, Pages, and a browser bookmarklet",
+    "topics": [
+      "bookmarklet",
+      "github-actions",
+      "github-pages",
+      "rss",
+      "template"
+    ],
     "url": "https://github.com/pupontech/personal-rss-template",
     "language": "JavaScript",
     "fork": false
@@ -331,13 +422,15 @@
   {
     "name": "personal-rss",
     "description": "Personal RSS feed powered by GitHub Issues, Actions, and Pages",
+    "topics": [],
     "url": "https://github.com/pupontech/personal-rss",
     "language": "JavaScript",
     "fork": false
   },
   {
     "name": "last-used-tracker",
-    "description": "View the project on GitHub.",
+    "description": "Checks installed programs against Windows registry and file timestamps to estimate when each was last used.",
+    "topics": [],
     "url": "https://github.com/pupontech/last-used-tracker",
     "language": "Batchfile",
     "fork": false
